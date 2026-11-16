@@ -30,6 +30,23 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | MCP Publishing
+    |--------------------------------------------------------------------------
+    |
+    | The MCP server at /mcp/blog lets an AI client publish posts. Requests
+    | must carry this token as "Authorization: Bearer <token>"; while it is
+    | empty the server rejects every request. Posts are attributed to the
+    | user with the given email address.
+    |
+    */
+
+    'mcp' => [
+        'token' => env('BLOG_MCP_TOKEN'),
+        'author_email' => env('BLOG_MCP_AUTHOR_EMAIL'),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Permanent Redirects
     |--------------------------------------------------------------------------
     |
@@ -53,6 +70,16 @@ return [
         'tags/arhitektura' => 'tags/architecture',
         'tags/sigurnost' => 'tags/security',
         'tags/karijera' => 'tags/career',
+
+        // Server series, first published in Croatian through MCP on 16.11.2026.
+        'mod-php-fcgi-i-php-fpm-kako-php-uopce-dobije-zahtjev' => 'mod-php-fcgi-and-php-fpm-how-php-gets-the-request',
+        'php-fpm-procesi-pm-modovi-i-koliko-postaviti-max-children' => 'php-fpm-processes-pm-modes-and-max-children',
+        'apache2-ili-nginx-za-laravel' => 'apache2-or-nginx-for-laravel',
+        'memorija-i-opcache-postavke-koje-vrijede-za-svaki-laravel-server' => 'memory-and-opcache-settings-for-every-laravel-server',
+        'laravel-reverb-u-produkciji-proces-koji-se-ne-gasi' => 'laravel-reverb-in-production-a-process-that-never-stops',
+        'tags/procesi' => 'tags/processes',
+        'tags/memorija' => 'tags/memory',
+        'tags/optimizacija' => 'tags/optimization',
     ],
 
 ];

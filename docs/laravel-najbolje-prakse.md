@@ -2,6 +2,7 @@
 
 **Autor:** Marijan Kopčić
 **Datum:** 31.08.2026.
+**Ažurirano:** 16.11.2026. (poglavlje 43 — Laravel MCP)
 *(Dokument je nastao na temelju blog objave autora Amasa.)*
 
 Laravel je moćan framework osmišljen da pojednostavi izradu modernih web aplikacija. Kao i svaki framework, ima najbolje prakse ugrađene u svoju srž. Slijedeći ove smjernice možete pisati čišći kod, smanjiti tehnički dug, poboljšati timsku suradnju i osigurati da vaša baza koda bude u skladu s "Laravel načinom" rada.
@@ -1107,6 +1108,170 @@ $articles = Cache::remember('cms.articles', now()->addMinutes(10), function () {
 ```
 
 *(Ova je stavka preuzeta iz Strapijevog članka i po prirodi je arhitektonska preporuka, a ne univerzalno Laravel pravilo.)*
+
+---
+
+## 43. Izloži aplikaciju AI agentima kroz MCP (Laravel MCP)
+
+*(Dodano 16.11.2026.)*
+
+Model Context Protocol (MCP) je otvoreni standard kojim AI klijenti (Claude, ChatGPT, Cursor, VS Code...) pozivaju alate tvoje aplikacije. Umjesto da AI-ju svaki put objašnjavaš REST API, aplikacija sama opiše svoje alate: ime, opis, ulazne parametre. Klijent ih zatim zove kad procijeni da su potrebni. Paket `laravel/mcp` to rješava "Laravel načinom": serveri, alati, validacija i middleware izgledaju kao rute i kontroleri koje već poznaješ.
+
+### 43.1 Server se registrira kao ruta, alat je klasa
+
+```bash
+php artisan vendor:publish --tag=ai-routes
+php artisan make:mcp-server BlogServer
+php artisan make:mcp-tool CreatePostTool
+```
+
+```php
+// routes/ai.php — Laravel ga učitava automatski, ne dodaje se u bootstrap/app.php
+use App\Mcp\Servers\BlogServer;
+use Laravel\Mcp\Facades\Mcp;
+
+Mcp::web('/mcp/blog', BlogServer::class)
+    ->middleware(['throttle:60,1', 'auth:sanctum']);
+```
+
+```php
+class BlogServer extends Server
+{
+    protected array $tools = [
+        CreatePostTool::class,
+    ];
+}
+```
+
+Ako paket koristiš na produkciji, dodaj ga u `require`, a ne samo u `require-dev`. Laravel Boost ga povlači kao razvojnu ovisnost, pa se lako previdi da ga s `composer install --no-dev` neće biti.
+
+### 43.2 Opis i shema su dokumentacija za AI
+
+Model odlučuje kad i kako zvati alat **isključivo** na temelju imena, opisa i opisa parametara. Neodređen opis znači krive pozive.
+
+**Loš primjer:**
+
+```php
+#[Description('Creates a post.')]
+class CreatePostTool extends Tool
+{
+    public function schema(JsonSchema $schema): array
+    {
+        return [
+            'title' => $schema->string(),
+            'body' => $schema->string(),
+        ];
+    }
+}
+```
+
+**Dobar primjer:**
+
+```php
+#[Name('create-post')]
+#[Description('Publishes a new blog post immediately. The body is Markdown. Returns the public URL.')]
+class CreatePostTool extends Tool
+{
+    public function schema(JsonSchema $schema): array
+    {
+        return [
+            'title' => $schema->string()->description('Post title, max 255 characters.')->required(),
+            'body' => $schema->string()->description('Full post content in Markdown.')->required(),
+            'tags' => $schema->array()->items($schema->string())
+                ->description('Up to 10 tag names. Missing tags are created.'),
+        ];
+    }
+}
+```
+
+Za posljedice koje AI mora znati (npr. "objavljuje se odmah") koristi i `#[Instructions]` na serveru.
+
+### 43.3 Ne dupliciraj validaciju ni poslovnu logiku
+
+Alat je samo još jedan ulaz u aplikaciju, kao kontroler. Validacijska pravila uzmi iz postojećeg Form Requesta, a logiku (slug, tagovi, izračuni) drži u modelu ili action klasi koju koriste i kontroler i alat.
+
+```php
+public function handle(Request $request): Response
+{
+    $validated = $request->validate(
+        Arr::except((new StorePostRequest)->rules(), 'cover'),
+    );
+
+    $post = Post::create([
+        ...$validated,
+        'user_id' => $request->user()->id,
+        'slug' => Post::uniqueSlug($validated['slug'] ?? $validated['title']),
+    ]);
+
+    return Response::text("Published: {$post->publicUrl()}");
+}
+```
+
+Poruke grešaka piši tako da AI može ispraviti poziv: "You must specify a title" je korisnije od generičkog "Invalid input".
+
+### 43.4 Autentikacija nije opcionalna
+
+MCP ruta je javni HTTP endpoint izvan `web` grupe, bez sesije i CSRF-a. Opcije:
+
+- **OAuth 2.1 (Laravel Passport)** — standard koji MCP specifikacija preporučuje i koji podržava najviše klijenata (`Mcp::oauthRoutes()` + `auth:api`).
+- **Sanctum** — `auth:sanctum`, klijent šalje `Authorization: Bearer <token>`.
+- **Vlastiti token** — vlastiti middleware, prikladno za jednog korisnika.
+
+Ako pišeš vlastiti middleware: tokene uspoređuj s `hash_equals()`, a prazan token iz konfiguracije neka znači "zaključano", ne "otvoreno". Uvijek dodaj `throttle`.
+
+```php
+$token = (string) config('blog.mcp.token');
+
+if ($token === '' || ! hash_equals($token, (string) $request->bearerToken())) {
+    return response()->json(['message' => 'Unauthenticated.'], 401);
+}
+```
+
+### 43.5 Označi što alat radi i tko ga smije vidjeti
+
+Anotacije govore klijentu je li alat bezopasan ili mijenja podatke, pa klijent prema tome može tražiti potvrdu korisnika:
+
+```php
+#[IsReadOnly]
+class ListPostsTool extends Tool {}
+
+#[IsDestructive]
+class DeletePostTool extends Tool {}
+```
+
+Alate koje korisnik ne smije koristiti nemoj ni prikazati. Kad `shouldRegister()` vrati `false`, alat nestaje s popisa:
+
+```php
+public function shouldRegister(Request $request): bool
+{
+    return $request->user()?->can('delete', Post::class) ?? false;
+}
+```
+
+### 43.6 Testiraj alat kao i svaki drugi kod
+
+```php
+test('creates a post', function () {
+    $user = User::factory()->create();
+
+    BlogServer::actingAs($user)
+        ->tool(CreatePostTool::class, ['title' => 'Hello', 'body' => '# Hi'])
+        ->assertOk()
+        ->assertSee('Published');
+
+    expect(Post::where('title', 'Hello')->exists())->toBeTrue();
+});
+
+test('requires a title', function () {
+    BlogServer::actingAs(User::factory()->create())
+        ->tool(CreatePostTool::class, ['body' => 'x'])
+        ->assertHasErrors();
+});
+```
+
+Za ručno isprobavanje postoji `php artisan mcp:inspector mcp/blog`. Ne pokreći `mcp:start` u terminalu: ta naredba čeka ulaz na stdin i djeluje kao da je zapela.
+
+*(Izvori: službena dokumentacija Laravel MCP-a za Laravel 13 i specifikacija Model Context Protocola.)*
 
 ---
 

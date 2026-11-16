@@ -56,6 +56,40 @@ class Post extends Model
     }
 
     /**
+     * Slugify the given source and suffix it until no other post uses it.
+     */
+    public static function uniqueSlug(string $source, ?self $ignore = null): string
+    {
+        $base = Str::slug($source);
+        $slug = $base;
+        $suffix = 2;
+
+        while (static::where('slug', $slug)->when($ignore, fn (Builder $query) => $query->whereKeyNot($ignore->getKey()))->exists()) {
+            $slug = $base.'-'.$suffix++;
+        }
+
+        return $slug;
+    }
+
+    /**
+     * Get the post's public URL on the blog domain.
+     */
+    public function publicUrl(): string
+    {
+        return 'https://'.config('blog.domain').'/'.$this->slug;
+    }
+
+    /**
+     * Remove the post's cover file from disk, if it has one.
+     */
+    public function deleteCoverFile(): void
+    {
+        if ($this->cover_path) {
+            Storage::disk('public')->delete($this->cover_path);
+        }
+    }
+
+    /**
      * Get the publicly accessible URL of the cover image, if any.
      */
     public function coverUrl(): ?string

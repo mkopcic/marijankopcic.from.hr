@@ -46,6 +46,7 @@
 | `barryvdh/laravel-debugbar` | `*` | Debug toolbar za development |
 | `laravel-lang/common` | `^6.8` | Hrvatski jezik paketi |
 | `laravel/tinker` | `^3.0` | REPL za Laravel |
+| `laravel/mcp` | `^0.6` | MCP server aplikacije — objava blog postova iz Claudea (od 16.11.2026.) |
 
 ### Development Alati
 - **Laravel Boost:** `^2.4` - MCP server sa alatima za development
@@ -417,6 +418,14 @@ public/build/
   - `get-absolute-url` - URL resolution
   - `browser-logs` - Browser error logs
   - `search-docs` - Version-specific docs search
+
+### Blog MCP Server (`laravel/mcp`)
+- **Endpoint:** `POST /mcp/blog` (registriran u `routes/ai.php`)
+- **Server:** `app/Mcp/Servers/BlogServer.php`
+- **Alati:** `create-post` (`app/Mcp/Tools/CreatePostTool.php`) — odmah objavljuje post; `update-post` (`app/Mcp/Tools/UpdatePostTool.php`) — mijenja postojeći post po slugu
+- **Coveri:** `cover_label` → `app/Actions/Posts/GeneratePostCover.php` crta PNG 1200×630 preko GD-a (fontovi u `resources/fonts/covers/`)
+- **Auth:** Bearer token `BLOG_MCP_TOKEN` (`AuthenticateMcpToken` middleware), autor iz `BLOG_MCP_AUTHOR_EMAIL`
+- **Detalji:** `docs/2026-11-16-mcp-blog-endpoint.md`
 
 ### Wayfinder (Type-Safe Routes)
 - **Generisanje:** `php artisan wayfinder:generate`

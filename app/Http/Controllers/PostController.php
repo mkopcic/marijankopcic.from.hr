@@ -10,8 +10,6 @@ use App\Models\Post;
 use App\Models\Tag;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -58,7 +56,7 @@ class PostController extends Controller
             'cover_path' => $request->file('cover')?->store('posts/covers', 'public'),
         ]);
 
-        $post->tags()->sync($this->tagIds($request->input('tags', [])));
+        $post->tags()->sync(Tag::idsForNames($request->input('tags', [])));
 
         return redirect()
             ->route('posts.index', ['current_team' => $current_team])
@@ -82,7 +80,7 @@ class PostController extends Controller
                 'tags' => $post->tags->pluck('name'),
             ],
             'availableTags' => $this->availableTags(),
-            'publicUrl' => 'https://'.config('blog.domain').'/'.$post->slug,
+            'publicUrl' => $post->publicUrl(),
         ]);
     }
 
@@ -91,15 +89,15 @@ class PostController extends Controller
         $attributes = $this->attributesFrom($request, $post);
 
         if ($request->hasFile('cover')) {
-            $this->deleteCover($post);
+            $post->deleteCoverFile();
             $attributes['cover_path'] = $request->file('cover')->store('posts/covers', 'public');
         } elseif ($request->boolean('remove_cover')) {
-            $this->deleteCover($post);
+            $post->deleteCoverFile();
             $attributes['cover_path'] = null;
         }
 
         $post->update($attributes);
-        $post->tags()->sync($this->tagIds($request->input('tags', [])));
+        $post->tags()->sync(Tag::idsForNames($request->input('tags', [])));
 
         return redirect()
             ->route('posts.index', ['current_team' => $current_team])
@@ -108,7 +106,7 @@ class PostController extends Controller
 
     public function destroy(string $current_team, Post $post): RedirectResponse
     {
-        $this->deleteCover($post);
+        $post->deleteCoverFile();
         $post->delete();
 
         return redirect()
@@ -125,7 +123,7 @@ class PostController extends Controller
     {
         return [
             'title' => $request->validated('title'),
-            'slug' => $this->uniqueSlug(
+            'slug' => Post::uniqueSlug(
                 $request->validated('slug') ?: $request->validated('title'),
                 $post,
             ),
@@ -134,48 +132,6 @@ class PostController extends Controller
             'meta_title' => $request->validated('meta_title'),
             'meta_description' => $request->validated('meta_description'),
         ];
-    }
-
-    /**
-     * Slugify the given source and suffix it until it is free.
-     */
-    protected function uniqueSlug(string $source, ?Post $post = null): string
-    {
-        $base = Str::slug($source);
-        $slug = $base;
-        $suffix = 2;
-
-        while (Post::where('slug', $slug)->when($post, fn ($query) => $query->whereKeyNot($post->getKey()))->exists()) {
-            $slug = $base.'-'.$suffix++;
-        }
-
-        return $slug;
-    }
-
-    /**
-     * Resolve tag names to ids, creating any tag that does not exist yet.
-     *
-     * @param  array<int, string>  $names
-     * @return array<int, int>
-     */
-    protected function tagIds(array $names): array
-    {
-        return collect($names)
-            ->map(fn (string $name): string => trim($name))
-            ->filter()
-            ->unique()
-            ->map(fn (string $name): int => Tag::findOrCreateByName($name)->id)
-            ->all();
-    }
-
-    /**
-     * Remove the post's cover file from disk, if it has one.
-     */
-    protected function deleteCover(Post $post): void
-    {
-        if ($post->cover_path) {
-            Storage::disk('public')->delete($post->cover_path);
-        }
     }
 
     /**

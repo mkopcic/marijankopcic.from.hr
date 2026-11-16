@@ -23,6 +23,7 @@ Laravel 13 + React 19 + Inertia.js SPA aplikacija.
 | Schema.org | spatie/schema-org (JSON-LD) |
 | Sitemap | spatie/laravel-sitemap |
 | Analytics | Google Analytics 4 (`G-TJEYNEHL3P`) |
+| MCP | laravel/mcp — objava blog postova iz Claudea (`/mcp/blog`) |
 
 ## Struktura projekta
 
@@ -67,6 +68,37 @@ public/
 | `GET|PUT /settings/security` | Lozinka, 2FA |
 | `GET|POST /settings/teams` | CRUD timovi |
 | `GET|POST /{team}/users` | CRUD korisnici unutar tima |
+| `GET|POST /{team}/posts` | CRUD blog postova (admin) |
+| `POST /mcp/blog` | MCP server za objavu postova, Bearer token — vidi dolje |
+
+## MCP: objava postova iz Claudea
+
+`POST https://marijankopcic.from.hr/mcp/blog` je MCP server s dva alata:
+
+- `create-post`: odmah objavljuje novi post,
+- `update-post`: mijenja postojeći post (traži se po slugu, mijenja samo poslana polja).
+
+Oba primaju `cover_label`, kratku riječ od koje server generira cover
+1200×630 u istom stilu kao ručno rađeni coveri. Postovi se pišu na engleskom.
+Server je zaštićen Bearer tokenom iz `.env`:
+
+```
+BLOG_MCP_TOKEN=          # prazno = endpoint zaključan (401)
+BLOG_MCP_AUTHOR_EMAIL=   # korisnik koji se upisuje kao autor
+```
+
+| Datoteka | Uloga |
+|---|---|
+| `routes/ai.php` | registracija servera (učitava se automatski) |
+| `app/Mcp/Servers/BlogServer.php` | MCP server |
+| `app/Mcp/Tools/CreatePostTool.php` | alat `create-post` |
+| `app/Mcp/Tools/UpdatePostTool.php` | alat `update-post` |
+| `app/Actions/Posts/GeneratePostCover.php` | generator covera (GD) |
+| `resources/fonts/covers/` | Inter Bold i Manrope SemiBold za cover (OFL) |
+| `app/Http/Middleware/AuthenticateMcpToken.php` | provjera tokena + autor |
+
+Spajanje Claude Desktopa / Claude Codea, testiranje i rollback:
+[docs/2026-11-16-mcp-blog-endpoint.md](docs/2026-11-16-mcp-blog-endpoint.md).
 
 ## Instalacija
 
@@ -135,3 +167,25 @@ php artisan test --compact
 - **Branch:** `marijankopcic.from.hr`
 
 > Nakon server restarta pokrenuti: `sudo kill -USR2 $(pgrep -f "php-fpm83.*master")`
+
+### Composer na produkciji — obavezno ovim redom
+
+`composer.lock` je za PHP 8.4, a `php` u PATH-u (artisan, SSR cron) je 8.3.
+Composer se zato pokreće s `php84`, a autoload se nakon toga **mora**
+regenerirati bez provjere PHP verzije. Inače `platform_check.php` sruši
+artisan i SSR, a blog vraća 500 (dogodilo se 16.11.2026.).
+
+```bash
+php84 /usr/local/bin/composer require <paket>
+php84 /usr/local/bin/composer dump-autoload --optimize --ignore-platform-req=php --no-scripts
+php artisan --version   # mora raditi
+```
+
+## Dokumentacija zahvata
+
+| Dokument | Tema |
+|---|---|
+| [docs/2026-08-31-inertia-ssr.md](docs/2026-08-31-inertia-ssr.md) | Inertia SSR, cron keepalive |
+| [docs/2026-08-31-seo-audit-refactor.md](docs/2026-08-31-seo-audit-refactor.md) | SEO audit |
+| [docs/fixes/2026-10-26-seo-schema-www.md](docs/fixes/2026-10-26-seo-schema-www.md) | SEO schema, www |
+| [docs/2026-11-16-mcp-blog-endpoint.md](docs/2026-11-16-mcp-blog-endpoint.md) | MCP endpoint za objavu postova |

@@ -51,6 +51,22 @@ class Tag extends Model
     }
 
     /**
+     * Resolve tag names to ids, creating any tag that does not exist yet.
+     *
+     * @param  array<int, string>  $names
+     * @return array<int, int>
+     */
+    public static function idsForNames(array $names): array
+    {
+        return collect($names)
+            ->map(fn (string $name): string => trim($name))
+            ->filter()
+            ->unique()
+            ->map(fn (string $name): int => static::findOrCreateByName($name)->id)
+            ->all();
+    }
+
+    /**
      * Get the route key for the model.
      */
     public function getRouteKeyName(): string
