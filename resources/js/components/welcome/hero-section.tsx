@@ -19,13 +19,13 @@ export default function HeroSection() {
                 <div className="lg:col-span-8 space-y-8">
                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#05183c] border border-[#2b4680]/20 text-[#06b77f] text-xs font-bold tracking-widest uppercase">
                         <span className="w-2 h-2 rounded-full bg-[#06b77f] animate-pulse"></span>
-                        Open to Lead Roles &amp; Projects
+                        Open to Senior Roles &amp; Projects
                     </div>
                     <h1 className="font-['Manrope'] font-extrabold tracking-tighter text-[#dee5ff]">
-                        <span className="block text-6xl md:text-8xl leading-[0.9]">Marijan Kopčić</span>
+                        <span className="block text-6xl md:text-8xl leading-[0.9]">Marijan Kopčić</span>{' '}
                         <span className="mt-6 block text-3xl md:text-5xl leading-tight text-[#acb3ff]">
-                            Lead Laravel &amp; Backend Engineer
-                        </span>
+                            Senior Laravel &amp; Full-Stack Engineer
+                        </span>{' '}
                         <span className="mt-3 block text-lg md:text-2xl font-bold tracking-tight text-[#06b77f]">
                             Production Engineering &amp; DevOps
                         </span>
@@ -33,8 +33,8 @@ export default function HeroSection() {
                     <p className="max-w-xl text-lg md:text-xl text-[#91aaeb] leading-relaxed">
                         I design, ship, and operate production{' '}
                         <span className="text-[#dee5ff] font-semibold">Laravel systems</span>, from application
-                        architecture and data to deployment, security, and infrastructure. 15+ years of taking
-                        ownership of new products and legacy systems alike.
+                        architecture and data to deployment, security, and infrastructure. 15+ years in IT and 10+ in
+                        software development, on new products and legacy systems alike.
                     </p>
                     <div className="flex flex-wrap gap-3 pt-4">
                         <a href="#contact">
@@ -57,8 +57,8 @@ export default function HeroSection() {
                 <div className="lg:col-span-4 hidden lg:flex flex-col justify-end pb-12">
                     <Card className="gap-5 border-[#2b4680]/30 bg-[#06122d]/80 text-[#dee5ff] shadow-2xl shadow-black/40 backdrop-blur">
                         <CardHeader>
-                            <CardTitle className="font-['Manrope'] text-lg tracking-tight">End-to-end ownership</CardTitle>
-                            <CardDescription className="text-[#91aaeb]">From the first line of code to the pager.</CardDescription>
+                            <CardTitle className="font-['Manrope'] text-lg tracking-tight">What I cover</CardTitle>
+                            <CardDescription className="text-[#91aaeb]">From code to production monitoring.</CardDescription>
                         </CardHeader>
                         <CardContent>
                             <ol className="relative">

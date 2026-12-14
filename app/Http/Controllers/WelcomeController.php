@@ -32,9 +32,9 @@ class WelcomeController extends Controller
     public function index(): Response
     {
         $siteName = 'Marijan Kopčić';
-        $seoTitle = 'Marijan Kopčić | Lead Laravel & Backend Engineer, DevOps';
-        $seoDescription = 'Lead Laravel & backend engineer with 15+ years in production: application architecture, '
-            .'data, deployment, security and infrastructure. Available for remote work.';
+        $seoTitle = 'Marijan Kopčić | Senior Laravel & Full-Stack Engineer, DevOps';
+        $seoDescription = 'Senior Laravel & full-stack engineer, 15+ years in IT and 10+ in software development. '
+            .'Architecture, DevOps, security and infrastructure. Open to remote work.';
         $seoUrl = config('app.url');
         $personId = rtrim((string) $seoUrl, '/').'/#person';
         $websiteId = rtrim((string) $seoUrl, '/').'/#website';
@@ -48,7 +48,7 @@ class WelcomeController extends Controller
         $personSchema = Schema::person()
             ->setProperty('@id', $personId)
             ->name('Marijan Kopčić')
-            ->jobTitle('Lead Laravel & Backend Engineer')
+            ->jobTitle('Senior Laravel & Full-Stack Engineer')
             ->url($seoUrl)
             ->image($seoUrl.'/images/marijan-kopcic.jpg')
             ->knowsAbout([
@@ -57,7 +57,7 @@ class WelcomeController extends Controller
                 'Legacy Modernization', 'Multi-tenancy', 'AI/MCP',
             ])
             ->description(
-                'Lead Laravel & backend engineer with 15+ years of experience designing, shipping and operating '
+                'Senior Laravel & full-stack engineer with 15+ years in IT and 10+ in software development, designing, shipping and operating '
                 .'production systems, from application architecture and data to deployment, security and infrastructure.'
             )
             ->sameAs(array_values(array_filter(config('seo.social'))));

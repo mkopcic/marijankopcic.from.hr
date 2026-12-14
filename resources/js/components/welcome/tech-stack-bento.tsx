@@ -64,12 +64,11 @@ const COMPETENCIES: Competency[] = [
 
 export default function TechStackBento() {
     return (
-        <section className="py-32 bg-[#06122d]" id="experience">
+        <section className="py-32 bg-[#06122d]" id="skills">
             <div className="max-w-7xl mx-auto px-8">
                 <h2 className="font-['Manrope'] text-4xl font-bold mb-6 text-[#dee5ff]">Core Competencies</h2>
                 <p className="max-w-3xl text-lg text-[#91aaeb] leading-relaxed mb-16">
-                    One engineer across the whole production path: application → data → runtime → infrastructure →
-                    deployment → monitoring.
+                    Application, data, runtime, infrastructure, deployment and monitoring.
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {COMPETENCIES.map((competency) => {

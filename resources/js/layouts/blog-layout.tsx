@@ -150,7 +150,7 @@ export default function BlogLayout({ seo, children }: PropsWithChildren<Props>) 
                                 Marijan Kopčić
                             </a>
                             <p className="leading-relaxed">
-                                Lead Laravel &amp; Backend Engineer. I design, ship, and operate production Laravel systems.
+                                Senior Laravel &amp; Full-Stack Engineer. I design, ship, and operate production Laravel systems.
                             </p>
                         </div>
                         <div>

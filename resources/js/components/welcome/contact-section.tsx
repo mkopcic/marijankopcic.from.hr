@@ -43,9 +43,9 @@ export default function ContactSection({ honeypot }: Props) {
             <div className="absolute inset-0 bg-linear-to-b from-transparent via-[#2f3aa3]/5 to-transparent pointer-events-none"></div>
             <div className="max-w-4xl mx-auto px-8 relative z-10">
                 <div className="text-center mb-16 space-y-4">
-                    <h2 className="font-['Manrope'] text-5xl font-bold text-[#dee5ff]">Let's Build Together</h2>
+                    <h2 className="font-['Manrope'] text-5xl font-bold text-[#dee5ff]">Get in Touch</h2>
                     <p className="text-[#91aaeb] text-lg max-w-2xl mx-auto">
-                        Looking for a lead Laravel / backend engineer for your team or your next project? Ready to collaborate
+                        Looking for a senior Laravel / full-stack engineer for your team or your next project? Ready to collaborate
                         on challenging backend, AI, or infrastructure projects.
                     </p>
                 </div>

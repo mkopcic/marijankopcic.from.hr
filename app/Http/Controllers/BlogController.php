@@ -10,6 +10,8 @@ use Artesaos\SEOTools\Facades\OpenGraph;
 use Artesaos\SEOTools\Facades\SEOMeta;
 use Artesaos\SEOTools\Facades\TwitterCard;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Http\Response as HttpResponse;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -40,14 +42,18 @@ class BlogController extends Controller
         'laravel-najbolje-prakse.md' => ['name' => 'Laravel – najbolje prakse', 'type' => 'Markdown'],
     ];
 
-    public function index(): Response
+    public function index(Request $request): Response|RedirectResponse
     {
+        if ($this->isExplicitFirstPage($request)) {
+            return redirect()->to($this->blogUrl(), 301);
+        }
+
         $title = 'Blog | Marijan Kopčić';
         $description = 'Notes on Laravel, PHP, React, DevOps and cloud infrastructure '
-            .'from 15+ years of building production systems.';
+            .'from 15+ years in IT, 10+ in software development.';
 
-        $posts = $this->paginatedPosts();
-        $canonical = $this->canonicalFor($posts, $this->blogUrl());
+        $posts = $this->paginatedPosts($this->blogUrl());
+        $canonical = $this->canonicalFor($posts);
 
         $this->applySeo($title, $description, $canonical, '/og-image.jpg');
         $this->applyPaginationLinks($posts);
@@ -61,7 +67,7 @@ class BlogController extends Controller
             ->isPartOf(['@id' => $this->blogUrl('/#website')]);
 
         return Inertia::render('blog/index', [
-            'posts' => $posts,
+            'posts' => $this->paginationProps($posts),
             'tags' => $this->tagList(),
             'documents' => $this->documents(),
             'seo' => ['title' => $title, 'description' => $description, 'url' => $canonical],
@@ -143,14 +149,19 @@ class BlogController extends Controller
         ]);
     }
 
-    public function tag(Tag $tag): Response
+    public function tag(Request $request, Tag $tag): Response|RedirectResponse
     {
         $url = $this->blogUrl('/tags/'.$tag->slug);
+
+        if ($this->isExplicitFirstPage($request)) {
+            return redirect()->to($url, 301);
+        }
+
         $title = $tag->name.' | Blog | Marijan Kopčić';
         $description = 'Posts tagged '.$tag->name.' — Laravel, DevOps and cloud engineering notes.';
 
-        $posts = $this->paginatedPosts($tag);
-        $canonical = $this->canonicalFor($posts, $url);
+        $posts = $this->paginatedPosts($url, $tag);
+        $canonical = $this->canonicalFor($posts);
 
         $this->applySeo($title, $description, $canonical, '/og-image.jpg');
         $this->applyPaginationLinks($posts);
@@ -168,7 +179,7 @@ class BlogController extends Controller
 
         return Inertia::render('blog/tag', [
             'tag' => ['name' => $tag->name, 'slug' => $tag->slug],
-            'posts' => $posts,
+            'posts' => $this->paginationProps($posts),
             'tags' => $this->tagList(),
             'seo' => ['title' => $title, 'description' => $description, 'url' => $canonical],
             'schemaJson' => $this->schemaJson([$collectionSchema->toArray(), $breadcrumbSchema->toArray()]),
@@ -213,16 +224,20 @@ class BlogController extends Controller
     /**
      * Get a page of posts, optionally narrowed to a single tag.
      *
+     * The page links are built on the listing's canonical URL and carry no
+     * other query parameters, so tracking parameters such as utm_* are not
+     * copied into every page link as further duplicate URLs.
+     *
      * @return LengthAwarePaginator<int, Post>
      */
-    protected function paginatedPosts(?Tag $tag = null): LengthAwarePaginator
+    protected function paginatedPosts(string $path, ?Tag $tag = null): LengthAwarePaginator
     {
         return Post::query()
             ->with(['author:id,name', 'tags:id,name,slug'])
             ->when($tag, fn ($query) => $query->tagged($tag))
             ->latest()
             ->paginate(config('blog.per_page'))
-            ->withQueryString()
+            ->withPath($path)
             ->through(fn (Post $post): array => [
                 'title' => $post->title,
                 'slug' => $post->slug,
@@ -303,11 +318,55 @@ class BlogController extends Controller
      *
      * @param  LengthAwarePaginator<int, Post>  $posts
      */
-    protected function canonicalFor(LengthAwarePaginator $posts, string $base): string
+    protected function canonicalFor(LengthAwarePaginator $posts): string
     {
-        return $posts->currentPage() > 1
-            ? $base.'?page='.$posts->currentPage()
-            : $base;
+        return $this->pageUrl($posts, $posts->currentPage());
+    }
+
+    /**
+     * The URL of one page of a listing, with page one at the listing's bare
+     * URL. A "?page=1" link leads Google to a page whose canonical points
+     * elsewhere, which Search Console reports as an alternate page.
+     *
+     * @param  LengthAwarePaginator<int, Post>  $posts
+     */
+    protected function pageUrl(LengthAwarePaginator $posts, int $page): string
+    {
+        return $page > 1 ? $posts->url($page) : $posts->path();
+    }
+
+    /**
+     * Whether the request names page one explicitly, which is answered with
+     * a permanent redirect to the listing's bare URL.
+     */
+    protected function isExplicitFirstPage(Request $request): bool
+    {
+        return $request->query('page') === '1';
+    }
+
+    /**
+     * Serialize a listing page for the client with page one linked by the
+     * listing's bare URL instead of "?page=1".
+     *
+     * @param  LengthAwarePaginator<int, Post>  $posts
+     * @return array<string, mixed>
+     */
+    protected function paginationProps(LengthAwarePaginator $posts): array
+    {
+        $explicitFirstPageUrl = $posts->url(1);
+        $firstPageUrl = $this->pageUrl($posts, 1);
+
+        $withBareFirstPage = fn (?string $url): ?string => $url === $explicitFirstPageUrl ? $firstPageUrl : $url;
+
+        $props = $posts->toArray();
+        $props['first_page_url'] = $firstPageUrl;
+        $props['prev_page_url'] = $withBareFirstPage($props['prev_page_url']);
+        $props['links'] = array_map(
+            fn (array $link): array => [...$link, 'url' => $withBareFirstPage($link['url'])],
+            $props['links'],
+        );
+
+        return $props;
     }
 
     /**
@@ -317,8 +376,8 @@ class BlogController extends Controller
      */
     protected function applyPaginationLinks(LengthAwarePaginator $posts): void
     {
-        if ($previous = $posts->previousPageUrl()) {
-            SEOMeta::setPrev($previous);
+        if ($posts->currentPage() > 1) {
+            SEOMeta::setPrev($this->pageUrl($posts, $posts->currentPage() - 1));
         }
 
         if ($next = $posts->nextPageUrl()) {

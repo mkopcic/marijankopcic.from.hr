@@ -38,8 +38,7 @@ export default function LatestPostsSection({ posts }: { posts: LatestPost[] }) {
                             Blog
                         </div>
                         <h2 className="font-['Manrope'] text-5xl font-extrabold leading-tight text-[#dee5ff]">
-                            Notes from <br />
-                            <span className="text-[#acb3ff]">the build.</span>
+                            Latest <span className="text-[#acb3ff]">posts.</span>
                         </h2>
                     </div>
                     <p className="text-[#91aaeb] max-w-sm leading-relaxed md:text-right">

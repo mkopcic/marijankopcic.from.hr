@@ -26,11 +26,11 @@ export default function BlogIndex({ posts, tags, documents, seo }: Props) {
         <BlogLayout seo={seo}>
             <section className="border-b border-[#2b4680]/20 py-20">
                 <h1 className="font-['Manrope'] text-5xl font-extrabold leading-tight tracking-tight text-[#dee5ff] md:text-6xl">
-                    Notes from the <span className="text-[#06b77f]">build.</span>
+                    Laravel &amp; DevOps <span className="text-[#06b77f]">blog.</span>
                 </h1>
                 <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#91aaeb]">
-                    Laravel, PHP, React, DevOps and cloud infrastructure — what I learn shipping and running
-                    production systems.
+                    Laravel, PHP, React, DevOps and cloud infrastructure, from building and running production
+                    systems.
                 </p>
                 <div className="mt-8">
                     <TagFilter tags={tags} />

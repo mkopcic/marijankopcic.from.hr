@@ -26,8 +26,8 @@ export default function TagFilter({ tags, activeSlug }: { tags: TagSummary[]; ac
                             : 'border-[#2b4680]/30 text-[#91aaeb] hover:border-[#06b77f]/50 hover:text-[#06b77f]'
                     }`}
                 >
-                    {tag.name}
-                    <span className="ml-2 text-xs text-[#2b4680]">{tag.count}</span>
+                    {tag.name}{' '}
+                    <span className="ml-1 text-xs text-[#2b4680]">({tag.count})</span>
                 </Link>
             ))}
         </div>

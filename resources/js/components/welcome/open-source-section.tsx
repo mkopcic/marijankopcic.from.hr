@@ -68,12 +68,11 @@ export default function OpenSourceSection() {
                             Open Source
                         </div>
                         <h2 className="font-['Manrope'] text-5xl font-extrabold leading-tight text-[#dee5ff]">
-                            Built in the <br />
-                            <span className="text-[#acb3ff]">Open.</span>
+                            Open <span className="text-[#acb3ff]">Source.</span>
                         </h2>
                     </div>
                     <p className="text-[#91aaeb] max-w-sm leading-relaxed md:text-right">
-                        Packages, demos, and infrastructure configs I've published. Real code, not toy examples.
+                        Packages, demos, and infrastructure configs I've published.
                     </p>
                 </div>
 

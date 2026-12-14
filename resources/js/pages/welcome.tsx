@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 
 import AboutSection from '@/components/welcome/about-section';
 import ContactSection from '@/components/welcome/contact-section';
+import ExperienceSection from '@/components/welcome/experience-section';
 import SocialLinks from '@/components/social-links';
 import FeaturedProjects from '@/components/welcome/featured-projects';
 import HeroSection from '@/components/welcome/hero-section';
@@ -218,6 +219,7 @@ export default function Welcome({
                     <HeroSection />
                     <TechStackBento />
                     <FeaturedProjects />
+                    <ExperienceSection />
                     <OpenSourceSection />
                     <LatestPostsSection posts={latestPosts} />
                     <AboutSection />
@@ -226,7 +228,7 @@ export default function Welcome({
 
                 <footer className="border-t border-[#2b4680]/20 bg-[#000000]">
                     <div className="max-w-7xl mx-auto px-8 py-10 flex flex-col md:flex-row items-center justify-between gap-6 text-sm text-[#91aaeb]">
-                        <p>© {new Date().getFullYear()} Marijan Kopčić · Lead Laravel &amp; Backend Engineer</p>
+                        <p>© {new Date().getFullYear()} Marijan Kopčić · Senior Laravel &amp; Full-Stack Engineer</p>
                         <div className="flex items-center gap-6">
                             <a href="https://blog.marijankopcic.from.hr" className="flex items-center gap-1.5 transition-colors hover:text-[#bdc2ff]">
                                 <BookOpen size={16} />

@@ -6,5 +6,9 @@
     RewriteCond %{HTTP_HOST} ^www\.marijankopcic\.from\.hr$ [NC]
     RewriteRule ^(.*)$ https://marijankopcic.from.hr/$1 [L,R=301]
 
+    # The www variant of the blog host resolves here too; send it to the blog.
+    RewriteCond %{HTTP_HOST} ^www\.blog\.marijankopcic\.from\.hr$ [NC]
+    RewriteRule ^(.*)$ https://blog.marijankopcic.from.hr/$1 [L,R=301]
+
     RewriteRule ^(?!public/)(.*)$ public/$1 [L]
 </IfModule>

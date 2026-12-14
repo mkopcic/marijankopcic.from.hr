@@ -110,7 +110,7 @@ export default function BlogShow({ post, related, seo }: Props) {
                             Marijan Kopčić
                         </a>
                         <p className="text-sm leading-relaxed text-[#91aaeb]">
-                            Lead Laravel &amp; Backend Engineer. I design, ship, and operate production Laravel systems.
+                            Senior Laravel &amp; Full-Stack Engineer. I design, ship, and operate production Laravel systems.
                         </p>
                     </div>
                     <div className="flex shrink-0 flex-col items-start gap-3 sm:items-end">
