@@ -1,3 +1,5 @@
+import { ChevronDown } from 'lucide-react';
+
 interface Position {
     role: string;
     company: string;
@@ -78,37 +80,66 @@ const POSITIONS: Position[] = [
     },
 ];
 
+/**
+ * Roles shown open; the older ones sit under "Earlier roles" (a native
+ * <details>, so they stay in the HTML for crawlers and work without JS).
+ */
+const RECENT_POSITION_COUNT = 4;
+
+function PositionItem({ position }: { position: Position }) {
+    return (
+        <li className="relative pl-10 pb-12 last:pb-0">
+            <span
+                aria-hidden
+                className="absolute -left-[7px] top-1.5 size-3.5 rounded-full border-2 border-[#06b77f] bg-[#06122d]"
+            />
+            <div className="flex flex-col md:flex-row md:items-baseline md:justify-between gap-1 md:gap-6">
+                <h3 className="font-['Manrope'] text-xl font-bold text-[#dee5ff]">
+                    {position.role}
+                    <span className="text-[#06b77f]"> · {position.company}</span>
+                </h3>
+                <span className="shrink-0 font-mono text-sm text-[#91aaeb]">{position.period}</span>
+            </div>
+            <p className="mt-1 text-sm text-[#5b74b1]">{position.location}</p>
+            <ul className="mt-4 space-y-1.5 text-[#91aaeb] leading-relaxed">
+                {position.highlights.map((highlight) => (
+                    <li key={highlight} className="flex gap-3">
+                        <span aria-hidden className="mt-2.5 h-px w-3 shrink-0 bg-[#2b4680]" />
+                        {highlight}
+                    </li>
+                ))}
+            </ul>
+        </li>
+    );
+}
+
 export default function ExperienceSection() {
+    const recentPositions = POSITIONS.slice(0, RECENT_POSITION_COUNT);
+    const earlierPositions = POSITIONS.slice(RECENT_POSITION_COUNT);
+
     return (
         <section className="py-32 bg-[#06122d]" id="experience">
             <div className="max-w-5xl mx-auto px-8">
                 <h2 className="font-['Manrope'] text-4xl font-bold mb-16 text-[#dee5ff]">Experience</h2>
                 <ol className="relative border-l border-[#2b4680]/40">
-                    {POSITIONS.map((position) => (
-                        <li key={`${position.company}-${position.period}`} className="relative pl-10 pb-12 last:pb-0">
-                            <span
-                                aria-hidden
-                                className="absolute -left-[7px] top-1.5 size-3.5 rounded-full border-2 border-[#06b77f] bg-[#06122d]"
-                            />
-                            <div className="flex flex-col md:flex-row md:items-baseline md:justify-between gap-1 md:gap-6">
-                                <h3 className="font-['Manrope'] text-xl font-bold text-[#dee5ff]">
-                                    {position.role}
-                                    <span className="text-[#06b77f]"> · {position.company}</span>
-                                </h3>
-                                <span className="shrink-0 font-mono text-sm text-[#91aaeb]">{position.period}</span>
-                            </div>
-                            <p className="mt-1 text-sm text-[#5b74b1]">{position.location}</p>
-                            <ul className="mt-4 space-y-1.5 text-[#91aaeb] leading-relaxed">
-                                {position.highlights.map((highlight) => (
-                                    <li key={highlight} className="flex gap-3">
-                                        <span aria-hidden className="mt-2.5 h-px w-3 shrink-0 bg-[#2b4680]" />
-                                        {highlight}
-                                    </li>
-                                ))}
-                            </ul>
-                        </li>
+                    {recentPositions.map((position) => (
+                        <PositionItem key={`${position.company}-${position.period}`} position={position} />
                     ))}
                 </ol>
+                {earlierPositions.length > 0 && (
+                    <details className="group mt-12">
+                        <summary className="inline-flex cursor-pointer list-none items-center gap-2 rounded-lg border border-[#2b4680]/50 px-5 py-2.5 font-semibold text-[#dee5ff] transition-colors hover:border-[#06b77f]/60 hover:text-[#06b77f] [&::-webkit-details-marker]:hidden">
+                            <ChevronDown size={18} className="transition-transform group-open:rotate-180" />
+                            <span className="group-open:hidden">Earlier roles ({earlierPositions.length})</span>
+                            <span className="hidden group-open:inline">Hide earlier roles</span>
+                        </summary>
+                        <ol className="relative mt-12 border-l border-[#2b4680]/40">
+                            {earlierPositions.map((position) => (
+                                <PositionItem key={`${position.company}-${position.period}`} position={position} />
+                            ))}
+                        </ol>
+                    </details>
+                )}
             </div>
         </section>
     );

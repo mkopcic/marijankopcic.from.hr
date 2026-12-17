@@ -113,13 +113,13 @@ export default function ContactSection({ honeypot, cvDownloads }: Props) {
 
                         <div className="space-y-2">
                             <Label htmlFor="message" className="text-[#dee5ff] font-medium">
-                                Project Details
+                                Message
                             </Label>
                             <textarea
                                 id="message"
                                 required
                                 rows={6}
-                                placeholder="Tell me about your project, timeline, and technical challenges..."
+                                placeholder="A role, a project or a question: tell me what you have in mind."
                                 value={data.message}
                                 onChange={(e) => setData('message', e.target.value)}
                                 className="w-full px-3 py-2 bg-[#06122d] border border-[#2b4680]/30 rounded-md text-[#dee5ff] placeholder:text-[#91aaeb]/50 focus:border-[#bdc2ff] focus:ring-2 focus:ring-[#bdc2ff]/20 focus:outline-none resize-none"
