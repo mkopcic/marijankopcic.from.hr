@@ -5,6 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import SocialLinks from '@/components/social-links';
 import { store } from '@/actions/App/Http/Controllers/ContactController';
+import { groupCvsByVariant } from '@/components/welcome/hero-section';
 import type { CvDownload } from '@/components/welcome/hero-section';
 
 interface HoneypotData {
@@ -153,23 +154,27 @@ export default function ContactSection({ honeypot, cvDownloads }: Props) {
                         </a>
                     </p>
                     {cvDownloads.length > 0 && (
-                        <p className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-sm text-[#91aaeb]">
-                            <span className="flex items-center gap-1.5">
-                                <FileDown size={16} />
-                                Download my CV:
-                            </span>
-                            {cvDownloads.map((cv) => (
-                                <a
-                                    key={cv.url}
-                                    href={cv.url}
-                                    target="_blank"
-                                    rel="noopener"
-                                    className="text-[#bdc2ff] font-semibold transition-colors hover:text-[#06b77f]"
-                                >
-                                    {cv.language} (PDF)
-                                </a>
+                        <div className="mt-4 space-y-1.5 text-sm text-[#91aaeb]">
+                            {groupCvsByVariant(cvDownloads).map((group) => (
+                                <p key={group.variant} className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+                                    <span className="flex items-center gap-1.5">
+                                        <FileDown size={16} />
+                                        {group.variant} CV:
+                                    </span>
+                                    {group.files.map((cv) => (
+                                        <a
+                                            key={cv.url}
+                                            href={cv.url}
+                                            target="_blank"
+                                            rel="noopener"
+                                            className="text-[#bdc2ff] font-semibold transition-colors hover:text-[#06b77f]"
+                                        >
+                                            {cv.language} (PDF)
+                                        </a>
+                                    ))}
+                                </p>
                             ))}
-                        </p>
+                        </div>
                     )}
                     <SocialLinks withLabels className="flex-wrap justify-center gap-3 mt-6" />
                 </div>

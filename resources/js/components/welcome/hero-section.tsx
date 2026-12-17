@@ -3,8 +3,29 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
 export interface CvDownload {
+    variant: string;
     language: string;
     url: string;
+}
+
+/**
+ * The CVs grouped by variant (Full-stack, Infrastructure & DevOps), keeping
+ * the order the server sent them in.
+ */
+export function groupCvsByVariant(cvDownloads: CvDownload[]): Array<{ variant: string; files: CvDownload[] }> {
+    const groups: Array<{ variant: string; files: CvDownload[] }> = [];
+
+    for (const cv of cvDownloads) {
+        const group = groups.find((candidate) => candidate.variant === cv.variant);
+
+        if (group) {
+            group.files.push(cv);
+        } else {
+            groups.push({ variant: cv.variant, files: [cv] });
+        }
+    }
+
+    return groups;
 }
 
 const OWNERSHIP_CHAIN = [
@@ -18,6 +39,7 @@ const OWNERSHIP_CHAIN = [
 
 export default function HeroSection({ cvDownloads }: { cvDownloads: CvDownload[] }) {
     const [primaryCv, ...otherCvs] = cvDownloads;
+    const otherCvGroups = groupCvsByVariant(otherCvs);
 
     return (
         <section className="relative min-h-screen flex items-center pt-20 overflow-hidden">
@@ -77,23 +99,27 @@ export default function HeroSection({ cvDownloads }: { cvDownloads: CvDownload[]
                                 </a>
                             </Button>
                         </div>
-                        {otherCvs.length > 0 && (
+                        {primaryCv && otherCvGroups.length > 0 && (
                             <p className="text-sm text-[#91aaeb]">
-                                CV also in{' '}
-                                {otherCvs.map((cv, index) => (
-                                    <span key={cv.url}>
-                                        {index > 0 && ', '}
-                                        <a
-                                            href={cv.url}
-                                            target="_blank"
-                                            rel="noopener"
-                                            className="text-[#bdc2ff] underline decoration-[#bdc2ff]/30 underline-offset-4 transition-colors hover:text-[#06b77f] hover:decoration-[#06b77f]/50"
-                                        >
-                                            {cv.language}
-                                        </a>
+                                {otherCvGroups.map((group, groupIndex) => (
+                                    <span key={group.variant}>
+                                        {groupIndex > 0 && ' · '}
+                                        {group.variant === primaryCv.variant ? 'CV also in ' : `${group.variant} CV: `}
+                                        {group.files.map((cv, index) => (
+                                            <span key={cv.url}>
+                                                {index > 0 && ', '}
+                                                <a
+                                                    href={cv.url}
+                                                    target="_blank"
+                                                    rel="noopener"
+                                                    className="text-[#bdc2ff] underline decoration-[#bdc2ff]/30 underline-offset-4 transition-colors hover:text-[#06b77f] hover:decoration-[#06b77f]/50"
+                                                >
+                                                    {cv.language}
+                                                </a>
+                                            </span>
+                                        ))}
                                     </span>
                                 ))}
-                                .
                             </p>
                         )}
                     </div>

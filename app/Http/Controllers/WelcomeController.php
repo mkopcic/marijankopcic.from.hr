@@ -20,13 +20,17 @@ class WelcomeController extends Controller
     /**
      * Files under the project's docs/ directory offered for download.
      *
-     * The English CV comes first: it is the one the page offers by default.
+     * Two versions of the CV, each in English and Croatian: the full-stack
+     * one (the page's default) and one focused on infrastructure and DevOps.
+     * The first entry is the one behind the "Download CV" button.
      *
-     * @var array<string, array{name: string, type: string, language: string}>
+     * @var array<string, array{name: string, type: string, variant: string, language: string}>
      */
     private const DOCUMENTS = [
-        'CV_Marijan_Kopcic_2026_EN.pdf' => ['name' => 'CV — Marijan Kopčić (EN)', 'type' => 'PDF', 'language' => 'English'],
-        'CV_Marijan_Kopcic_2026.pdf' => ['name' => 'CV — Marijan Kopčić (HR)', 'type' => 'PDF', 'language' => 'Hrvatski'],
+        'CV_Marijan_Kopcic_2026_EN.pdf' => ['name' => 'CV — Marijan Kopčić (EN)', 'type' => 'PDF', 'variant' => 'Full-stack', 'language' => 'English'],
+        'CV_Marijan_Kopcic_2026.pdf' => ['name' => 'CV — Marijan Kopčić (HR)', 'type' => 'PDF', 'variant' => 'Full-stack', 'language' => 'Hrvatski'],
+        'CV_Marijan_Kopcic_2026_EN_Infra.pdf' => ['name' => 'CV — Marijan Kopčić, Infrastructure & DevOps (EN)', 'type' => 'PDF', 'variant' => 'Infrastructure & DevOps', 'language' => 'English'],
+        'CV_Marijan_Kopcic_2026_Infra.pdf' => ['name' => 'CV — Marijan Kopčić, Infrastructure & DevOps (HR)', 'type' => 'PDF', 'variant' => 'Infrastructure & DevOps', 'language' => 'Hrvatski'],
     ];
 
     public function __construct(private readonly Honeypot $honeypot) {}
@@ -130,14 +134,15 @@ class WelcomeController extends Controller
     }
 
     /**
-     * The CV files offered on the page, English first.
+     * The CV files offered on the page, in the order of DOCUMENTS.
      *
-     * @return array<int, array{language: string, url: string}>
+     * @return array<int, array{variant: string, language: string, url: string}>
      */
     protected function cvDownloads(): array
     {
         return collect(self::DOCUMENTS)
             ->map(fn (array $document, string $file): array => [
+                'variant' => $document['variant'],
                 'language' => $document['language'],
                 'url' => route('docs.document', $file, absolute: false),
             ])
