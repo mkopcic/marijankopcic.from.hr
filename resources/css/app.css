@@ -244,6 +244,67 @@
     line-height: 1.7;
 }
 
+/* Phiki writes the theme background inline; keep the blog's own surface so
+   code blocks match cards and inline code. Token colours stay inline. */
+.blog-prose pre.phiki {
+    background-color: #05183c !important;
+}
+
+/* Code block wrapper added by the post page: a toolbar with the language
+   and a copy button above the <pre>, framed as one block. */
+.blog-prose .code-block {
+    border: 1px solid rgb(43 70 128 / 0.3);
+    border-radius: 0.75rem;
+    overflow: hidden;
+    background: #05183c;
+}
+
+.blog-prose .code-block pre {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+}
+
+.blog-prose .code-block-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid rgb(43 70 128 / 0.3);
+    padding: 0.375rem 0.5rem 0.375rem 1.5rem;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: var(--architect-on-surface-variant);
+}
+
+.blog-prose .code-block-language {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: 0.05em;
+    text-transform: lowercase;
+}
+
+.blog-prose .code-block-copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    margin-left: auto;
+    border-radius: 0.375rem;
+    padding: 0.25rem 0.5rem;
+    color: var(--architect-on-surface-variant);
+    transition:
+        color 150ms,
+        background-color 150ms;
+}
+
+.blog-prose .code-block-copy:hover {
+    background: rgb(43 70 128 / 0.3);
+    color: var(--architect-on-surface);
+}
+
+.blog-prose .code-block-copy[data-copied='true'] {
+    color: var(--architect-secondary);
+}
+
 .blog-prose img {
     border-radius: 0.75rem;
     max-width: 100%;

@@ -12,6 +12,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Phiki\Adapters\CommonMark\PhikiExtension;
+use Phiki\Phiki;
+use Phiki\Theme\Theme;
 
 #[Fillable(['user_id', 'title', 'slug', 'excerpt', 'body', 'cover_path', 'meta_title', 'meta_description'])]
 class Post extends Model
@@ -50,9 +53,21 @@ class Post extends Model
         return Attribute::make(
             set: fn (string $value): array => [
                 'body' => $value,
-                'body_html' => Str::markdown($value),
+                'body_html' => static::renderMarkdown($value),
             ],
         );
+    }
+
+    /**
+     * Render a markdown body to HTML, with fenced code blocks highlighted
+     * by Phiki on the server so the blog ships no highlighter to the
+     * browser. Blocks without a known language stay plain text.
+     */
+    public static function renderMarkdown(string $markdown): string
+    {
+        $phiki = (new Phiki)->alias('env', 'dotenv');
+
+        return Str::markdown($markdown, [], [new PhikiExtension(Theme::NightOwl, $phiki)]);
     }
 
     /**

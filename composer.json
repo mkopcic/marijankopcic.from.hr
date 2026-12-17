@@ -20,6 +20,7 @@
         "laravel/tinker": "^3.0",
         "laravel/wayfinder": "^0.1.15",
         "opcodesio/log-viewer": "*",
+        "phiki/phiki": "^2.2",
         "spatie/laravel-activitylog": "*",
         "spatie/laravel-backup": "*",
         "spatie/laravel-honeypot": "^4.7",
