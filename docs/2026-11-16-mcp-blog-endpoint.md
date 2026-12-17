@@ -622,3 +622,12 @@ Ove izmjene **nisu u gitu** — žive u bazi i u `storage/` (koji je u
   `Memory`, `Optimization` kreirani, `Procesi`, `Memorija`, `Optimizacija`
   obrisani;
 - storage: pet generiranih covera u `storage/app/public/posts/covers/`.
+
+---
+
+## Dopuna 17.12.2026.: pretraga bloga
+
+Postovi objavljeni ili izmijenjeni kroz `create-post` i `update-post` sami
+ulaze u indeks pretrage `posts_fts`, uključujući tagove. To rade SQLite
+triggeri, pa MCP alati nisu mijenjani. Detalji:
+[2026-12-17-blog-search.md](2026-12-17-blog-search.md).

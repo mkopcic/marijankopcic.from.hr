@@ -70,6 +70,8 @@ public/
 | `GET|POST /{team}/users` | CRUD korisnici unutar tima |
 | `GET|POST /{team}/posts` | CRUD blog postova (admin) |
 | `POST /mcp/blog` | MCP server za objavu postova, Bearer token — vidi dolje |
+| `GET blog.…/search` | Pretraga bloga (FTS5), `noindex` — vidi dolje |
+| `GET blog.…/search/suggest` | JSON rezultati za Cmd+K paletu, `throttle:60,1` |
 
 ## MCP: objava postova iz Claudea
 
@@ -99,6 +101,25 @@ BLOG_MCP_AUTHOR_EMAIL=   # korisnik koji se upisuje kao autor
 
 Spajanje Claude Desktopa / Claude Codea, testiranje i rollback:
 [docs/2026-11-16-mcp-blog-endpoint.md](docs/2026-11-16-mcp-blog-endpoint.md).
+
+## Pretraga bloga
+
+`https://blog.marijankopcic.from.hr/search` i paleta u headeru bloga
+(**Cmd/Ctrl+K** ili **`/`**). Pretražuje naslov, excerpt, tijelo i tagove
+preko SQLite FTS5 indeksa `posts_fts`, rangirano s `bm25()`. Indeks drže
+triggeri u bazi, pa su pokriveni i postovi iz MCP alata. Nema novih paketa.
+
+| Datoteka | Uloga |
+|---|---|
+| `database/migrations/2026_12_17_185452_create_posts_fts_table.php` | FTS5 tablica, 6 triggera, početno punjenje |
+| `app/Actions/Posts/SearchPosts.php` | upit, rangiranje, isječci |
+| `BlogController@search` / `@suggest` | stranica `/search` i JSON za paletu |
+| `resources/js/components/blog/search-palette.tsx` | Cmd+K paleta |
+| `resources/js/pages/blog/search.tsx` | stranica s rezultatima |
+
+Nove rute na blogu moraju ići iznad `/{post:slug}`, a slug `search` je zauzet.
+Detalji, održavanje indeksa i rollback:
+[docs/2026-12-17-blog-search.md](docs/2026-12-17-blog-search.md).
 
 ## Instalacija
 
@@ -189,3 +210,4 @@ php artisan --version   # mora raditi
 | [docs/2026-08-31-seo-audit-refactor.md](docs/2026-08-31-seo-audit-refactor.md) | SEO audit |
 | [docs/fixes/2026-10-26-seo-schema-www.md](docs/fixes/2026-10-26-seo-schema-www.md) | SEO schema, www |
 | [docs/2026-11-16-mcp-blog-endpoint.md](docs/2026-11-16-mcp-blog-endpoint.md) | MCP endpoint za objavu postova |
+| [docs/2026-12-17-blog-search.md](docs/2026-12-17-blog-search.md) | Pretraga bloga (FTS5, Cmd+K paleta) |
