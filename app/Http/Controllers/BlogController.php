@@ -145,6 +145,9 @@ class BlogController extends Controller
                     'slug' => $tag->slug,
                 ]),
             ],
+            'toc' => $post->tableOfContents(),
+            'previous' => $this->neighbourPost($post, older: true),
+            'next' => $this->neighbourPost($post, older: false),
             'related' => $this->relatedPosts($post),
             'seo' => ['title' => $title, 'description' => $description, 'url' => $url],
             'schemaJson' => $this->schemaJson([$postSchema->toArray(), $breadcrumbSchema->toArray()]),
@@ -323,6 +326,27 @@ class BlogController extends Controller
                 'coverUrl' => $related->coverUrl(),
             ])
             ->all();
+    }
+
+    /**
+     * The post published right before (older) or right after (newer) the
+     * given one. Posts sharing a timestamp are ordered by id.
+     *
+     * @return array{title: string, slug: string}|null
+     */
+    protected function neighbourPost(Post $post, bool $older): ?array
+    {
+        $neighbour = Post::query()
+            ->where(fn ($query) => $query
+                ->where('created_at', $older ? '<' : '>', $post->created_at)
+                ->orWhere(fn ($sameTime) => $sameTime
+                    ->where('created_at', $post->created_at)
+                    ->where('id', $older ? '<' : '>', $post->id)))
+            ->orderBy('created_at', $older ? 'desc' : 'asc')
+            ->orderBy('id', $older ? 'desc' : 'asc')
+            ->first(['title', 'slug']);
+
+        return $neighbour ? ['title' => $neighbour->title, 'slug' => $neighbour->slug] : null;
     }
 
     /**

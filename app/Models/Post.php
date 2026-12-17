@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use League\CommonMark\Extension\HeadingPermalink\HeadingPermalinkExtension;
 use Phiki\Adapters\CommonMark\PhikiExtension;
 use Phiki\Phiki;
 use Phiki\Theme\Theme;
@@ -62,12 +63,46 @@ class Post extends Model
      * Render a markdown body to HTML, with fenced code blocks highlighted
      * by Phiki on the server so the blog ships no highlighter to the
      * browser. Blocks without a known language stay plain text.
+     *
+     * h2 and h3 headings get an id and a "#" permalink after the text, so
+     * sections can be linked and listed in the post's table of contents.
      */
     public static function renderMarkdown(string $markdown): string
     {
         $phiki = (new Phiki)->alias('env', 'dotenv');
 
-        return Str::markdown($markdown, [], [new PhikiExtension(Theme::NightOwl, $phiki)]);
+        return Str::markdown($markdown, [
+            'heading_permalink' => [
+                'min_heading_level' => 2,
+                'max_heading_level' => 3,
+                'insert' => 'after',
+                'id_prefix' => '',
+                'fragment_prefix' => '',
+                'apply_id_to_heading' => true,
+                'symbol' => '#',
+                'title' => 'Link to this section',
+            ],
+        ], [
+            new HeadingPermalinkExtension,
+            new PhikiExtension(Theme::NightOwl, $phiki),
+        ]);
+    }
+
+    /**
+     * The h2 and h3 headings of the rendered body, in order, for the table
+     * of contents. The permalink anchor is dropped from the text.
+     *
+     * @return array<int, array{id: string, text: string, level: int}>
+     */
+    public function tableOfContents(): array
+    {
+        preg_match_all('/<h([23])\b[^>]*\bid="([^"]+)"[^>]*>(.*?)<\/h\1>/s', (string) $this->body_html, $matches, PREG_SET_ORDER);
+
+        return array_map(fn (array $match): array => [
+            'id' => $match[2],
+            'text' => trim(html_entity_decode(strip_tags((string) preg_replace('/<a\b[^>]*class="heading-permalink"[^>]*>.*?<\/a>/s', '', $match[3])), ENT_QUOTES | ENT_HTML5)),
+            'level' => (int) $match[1],
+        ], $matches);
     }
 
     /**

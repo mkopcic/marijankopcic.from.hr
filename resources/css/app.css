@@ -335,3 +335,28 @@
     color: var(--architect-on-surface);
     font-weight: 600;
 }
+
+/* Headings get ids and a "#" permalink from Post::renderMarkdown(). Keep
+   them clear of the sticky header when jumped to, and show the "#" only
+   while the heading is hovered or focused. */
+.blog-prose :is(h2, h3) {
+    scroll-margin-top: 6rem;
+}
+
+.blog-prose .heading-permalink {
+    margin-left: 0.5rem;
+    color: var(--architect-outline);
+    font-weight: 500;
+    text-decoration: none;
+    opacity: 0;
+    transition: opacity 150ms, color 150ms;
+}
+
+.blog-prose :is(h2, h3):hover .heading-permalink,
+.blog-prose .heading-permalink:focus-visible {
+    opacity: 1;
+}
+
+.blog-prose .heading-permalink:hover {
+    color: var(--architect-secondary);
+}
