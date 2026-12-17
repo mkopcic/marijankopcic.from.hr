@@ -17,7 +17,7 @@ Izvori: ChatGPT plan redizajna, Cowork pregled sadržaja/HTML-a, provjera u kodu
 - UI/UX pregled glavne stranice dao je četiri paketa. Paket 1 (CV u heroju i kontaktu, scroll-spy i Skills u meniju, „Get in Touch” u headeru, sekundarni gumbi „Visit Live Site”, `Button asChild` u heroju) je na produkciji: [2026-12-17-portfolio-ux-paket-1.md](2026-12-17-portfolio-ux-paket-1.md).
 - Paket 2 (niži hero, kartica „What I cover” i na mobitelu, fotografija u About, About odmah iza heroja) je na produkciji: [2026-12-17-portfolio-ux-paket-2.md](2026-12-17-portfolio-ux-paket-2.md). Time je zatvorena točka 10.
 - Paket 3 (projekti s „My role / Challenge”, 04 i 05 kao kartice, hijerarhija Core Competencies, „Earlier roles” u Experience, polje „Message”) je na produkciji: [2026-12-17-portfolio-ux-paket-3.md](2026-12-17-portfolio-ux-paket-3.md). Time su zatvorene točke 11 i 12.
-- Paket 4 (pristupačnost) pokriva otvorenu točku 13.
+- Paket 4 (`motion-safe:` animacije, mobilni meni s `aria-expanded` i Esc, „Skip to content”, vidljiv focus u headeru) je na produkciji: [2026-12-17-portfolio-ux-paket-4.md](2026-12-17-portfolio-ux-paket-4.md). Time je zatvorena točka 13; sva četiri paketa UX pregleda su gotova.
 
 ---
 

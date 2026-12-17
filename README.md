@@ -221,3 +221,4 @@ php artisan --version   # mora raditi
 | [docs/2026-12-17-portfolio-ux-paket-1.md](docs/2026-12-17-portfolio-ux-paket-1.md) | Portfolio UX: CV linkovi, scroll-spy u meniju, CTA i gumbi |
 | [docs/2026-12-17-portfolio-ux-paket-2.md](docs/2026-12-17-portfolio-ux-paket-2.md) | Portfolio UX: niži hero, kartica na mobitelu, fotografija i About iza heroja |
 | [docs/2026-12-17-portfolio-ux-paket-3.md](docs/2026-12-17-portfolio-ux-paket-3.md) | Portfolio UX: projekti s ulogom i izazovom, hijerarhija kompetencija, Earlier roles, polje Message |
+| [docs/2026-12-17-portfolio-ux-paket-4.md](docs/2026-12-17-portfolio-ux-paket-4.md) | Portfolio UX: reduced motion, mobilni meni (aria, Esc), skip link, focus |
