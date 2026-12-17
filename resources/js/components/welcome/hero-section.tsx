@@ -42,7 +42,7 @@ export default function HeroSection({ cvDownloads }: { cvDownloads: CvDownload[]
     const otherCvGroups = groupCvsByVariant(otherCvs);
 
     return (
-        <section className="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <section className="relative flex items-center overflow-hidden pt-32 pb-20 lg:min-h-[85vh] lg:pt-24 lg:pb-16">
             <div className="absolute inset-0 bg-gradient-to-tr from-[#2f3aa3]/10 via-transparent to-[#00452d]/5 pointer-events-none"></div>
             <div className="max-w-7xl mx-auto px-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 relative z-10">
                 <div className="lg:col-span-8 space-y-8">
@@ -124,15 +124,15 @@ export default function HeroSection({ cvDownloads }: { cvDownloads: CvDownload[]
                         )}
                     </div>
                 </div>
-                <div className="lg:col-span-4 hidden lg:flex flex-col justify-end pb-12">
+                <div className="lg:col-span-4 flex flex-col justify-end lg:pb-12">
                     <Card className="gap-5 border-[#2b4680]/30 bg-[#06122d]/80 text-[#dee5ff] shadow-2xl shadow-black/40 backdrop-blur">
                         <CardHeader>
                             <CardTitle className="font-['Manrope'] text-lg tracking-tight">What I cover</CardTitle>
                             <CardDescription className="text-[#91aaeb]">From code to production monitoring.</CardDescription>
                         </CardHeader>
                         <CardContent>
-                            <ol className="relative">
-                                <span aria-hidden className="absolute left-[17px] top-5 bottom-5 w-px bg-gradient-to-b from-[#06b77f]/60 via-[#2b4680]/50 to-[#acb3ff]/60" />
+                            <ol className="relative grid grid-cols-1 gap-x-4 sm:grid-cols-2 lg:block">
+                                <span aria-hidden className="hidden lg:block absolute left-[17px] top-5 bottom-5 w-px bg-gradient-to-b from-[#06b77f]/60 via-[#2b4680]/50 to-[#acb3ff]/60" />
                                 {OWNERSHIP_CHAIN.map((layer) => {
                                     const Icon = layer.icon;
 

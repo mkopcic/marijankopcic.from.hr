@@ -2,13 +2,22 @@ export default function AboutSection() {
     return (
         <section className="py-32 bg-[#000000]" id="about">
             <div className="max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
-                <div className="relative">
+                <div className="relative space-y-10">
                     <div className="absolute -top-8 -left-8 w-32 h-32 bg-[#bdc2ff]/10 rounded-full blur-3xl"></div>
                     <h2 className="font-['Manrope'] text-5xl font-extrabold leading-tight relative text-[#dee5ff]">
                         About <span className="text-[#00b47d]">me.</span>
                     </h2>
+                    <img
+                        src="/images/marijan-kopcic.jpg"
+                        alt="Marijan Kopčić"
+                        width={727}
+                        height={807}
+                        loading="lazy"
+                        decoding="async"
+                        className="relative w-full max-w-xs rounded-2xl border border-[#2b4680]/30 object-cover shadow-2xl shadow-black/40 aspect-[4/5] object-[50%_30%]"
+                    />
                 </div>
-                <div className="space-y-8 border-l border-[#2b4680]/30 pl-12 py-4">
+                <div className="space-y-8 md:border-l md:border-[#2b4680]/30 md:pl-12 py-4">
                     <p className="text-lg text-[#91aaeb] leading-relaxed">
                         15+ years in IT and 10+ in software development have taught me that the most expensive line of
                         code is the one you have to rewrite because of poor planning.

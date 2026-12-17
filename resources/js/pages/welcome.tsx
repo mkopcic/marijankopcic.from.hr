@@ -29,10 +29,10 @@ interface HoneypotData {
  * Page sections linked from the navigation, in page order.
  */
 const NAV_SECTIONS = [
+    { name: 'About', anchor: 'about', icon: User },
     { name: 'Skills', anchor: 'skills', icon: Layers },
     { name: 'Work', anchor: 'work', icon: Briefcase },
     { name: 'Experience', anchor: 'experience', icon: Code2 },
-    { name: 'About', anchor: 'about', icon: User },
     { name: 'Contact', anchor: 'contact', icon: Mail },
 ];
 
@@ -41,7 +41,7 @@ const NAV_SECTIONS = [
  * are tracked too, so scrolling through them clears the highlight instead
  * of leaving the previous link lit.
  */
-const TRACKED_SECTIONS = ['skills', 'work', 'experience', 'open-source', 'blog', 'about', 'contact'];
+const TRACKED_SECTIONS = ['about', 'skills', 'work', 'experience', 'open-source', 'blog', 'contact'];
 
 interface SeoData {
     title: string;
@@ -245,12 +245,12 @@ export default function Welcome({
 
                 <main>
                     <HeroSection cvDownloads={cvDownloads} />
+                    <AboutSection />
                     <TechStackBento />
                     <FeaturedProjects />
                     <ExperienceSection />
                     <OpenSourceSection />
                     <LatestPostsSection posts={latestPosts} />
-                    <AboutSection />
                     <ContactSection honeypot={honeypot} cvDownloads={cvDownloads} />
                 </main>
 
