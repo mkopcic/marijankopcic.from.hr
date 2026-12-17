@@ -13,6 +13,10 @@ Izvori: ChatGPT plan redizajna, Cowork pregled sadržaja/HTML-a, provjera u kodu
 - Blog, stranica posta: cover slika smanjena je na `max-w-xl` (576 px) umjesto pune širine (`resources/js/pages/blog/show.tsx`). Covere su OG kartice 1200×630 s jednom ključnom riječi u golemom fontu ("Enums", "N+1"). Preko cijele širine bile su veće od `h1` i gurale tekst ispod prvog ekrana.
 - Blog, grid postova (index i tag): na `lg` 3 stupca umjesto 2 (`resources/js/components/blog/post-grid.tsx`). Covere su zato oko trećinu manje, a slika se ne reže.
 
+**Stanje (17.12.2026.):**
+- UI/UX pregled glavne stranice dao je četiri paketa. Paket 1 (CV u heroju i kontaktu, scroll-spy i Skills u meniju, „Get in Touch” u headeru, sekundarni gumbi „Visit Live Site”, `Button asChild` u heroju) je na produkciji: [2026-12-17-portfolio-ux-paket-1.md](2026-12-17-portfolio-ux-paket-1.md).
+- Paketi 2–4 pokrivaju otvorene točke 10–13 ove liste i opisani su na kraju tog dokumenta.
+
 ---
 
 ## Faza 1 — sadržajne ispravke (prioritet)

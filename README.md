@@ -218,3 +218,4 @@ php artisan --version   # mora raditi
 | [docs/2026-12-17-blog-search.md](docs/2026-12-17-blog-search.md) | Pretraga bloga (FTS5, Cmd+K paleta) |
 | [docs/2026-12-17-blog-isticanje-sintakse.md](docs/2026-12-17-blog-isticanje-sintakse.md) | Isticanje sintakse (Phiki) i Copy na blokovima koda |
 | [docs/2026-12-17-blog-toc-i-susjedni-postovi.md](docs/2026-12-17-blog-toc-i-susjedni-postovi.md) | Sadržaj posta (TOC), sidra naslova, prethodni/sljedeći post |
+| [docs/2026-12-17-portfolio-ux-paket-1.md](docs/2026-12-17-portfolio-ux-paket-1.md) | Portfolio UX: CV linkovi, scroll-spy u meniju, CTA i gumbi |
