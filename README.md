@@ -140,7 +140,8 @@ php artisan migrate
 # Wayfinder - regeneriraj route tipove nakon promjene ruta
 php artisan wayfinder:generate
 
-# Ponovno generiraj HTML svih postova (nakon izmjene Post::renderMarkdown)
+# Ponovno generiraj HTML svih postova (nakon izmjene Post::renderMarkdown:
+# Phiki, sidra naslova h2/h3)
 php artisan posts:render-html
 
 # Code style
@@ -216,3 +217,4 @@ php artisan --version   # mora raditi
 | [docs/2026-11-16-mcp-blog-endpoint.md](docs/2026-11-16-mcp-blog-endpoint.md) | MCP endpoint za objavu postova |
 | [docs/2026-12-17-blog-search.md](docs/2026-12-17-blog-search.md) | Pretraga bloga (FTS5, Cmd+K paleta) |
 | [docs/2026-12-17-blog-isticanje-sintakse.md](docs/2026-12-17-blog-isticanje-sintakse.md) | Isticanje sintakse (Phiki) i Copy na blokovima koda |
+| [docs/2026-12-17-blog-toc-i-susjedni-postovi.md](docs/2026-12-17-blog-toc-i-susjedni-postovi.md) | Sadržaj posta (TOC), sidra naslova, prethodni/sljedeći post |
