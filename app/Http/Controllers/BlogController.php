@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Actions\Posts\SearchPosts;
 use App\Models\Post;
 use App\Models\Tag;
 use Artesaos\SEOTools\Facades\OpenGraph;
 use Artesaos\SEOTools\Facades\SEOMeta;
 use Artesaos\SEOTools\Facades\TwitterCard;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response as HttpResponse;
@@ -184,6 +186,48 @@ class BlogController extends Controller
             'seo' => ['title' => $title, 'description' => $description, 'url' => $canonical],
             'schemaJson' => $this->schemaJson([$collectionSchema->toArray(), $breadcrumbSchema->toArray()]),
         ]);
+    }
+
+    /**
+     * Full-text search results page. It is never indexed: every query would
+     * be another thin duplicate of the listing.
+     */
+    public function search(Request $request, SearchPosts $searchPosts): Response
+    {
+        $term = $this->searchTerm($request);
+        $url = $this->blogUrl('/search');
+
+        $title = ($term === '' ? 'Search' : 'Search: '.$term).' | Blog | Marijan Kopčić';
+        $description = 'Search posts on Laravel, PHP, React, DevOps and cloud infrastructure.';
+
+        $this->applySeo($title, $description, $url, '/og-image.jpg');
+        SEOMeta::setRobots('noindex, follow');
+
+        return Inertia::render('blog/search', [
+            'query' => $term,
+            'minLength' => SearchPosts::MIN_TERM_LENGTH,
+            'results' => $searchPosts->handle($term, 30),
+            'tags' => $this->tagList(),
+            'seo' => ['title' => $title, 'description' => $description, 'url' => $url],
+        ]);
+    }
+
+    /**
+     * Quick results for the search palette, as JSON.
+     */
+    public function suggest(Request $request, SearchPosts $searchPosts): JsonResponse
+    {
+        return response()->json([
+            'results' => $searchPosts->handle($this->searchTerm($request), 8),
+        ]);
+    }
+
+    /**
+     * The visitor's search term, trimmed and capped in length.
+     */
+    protected function searchTerm(Request $request): string
+    {
+        return mb_substr(trim((string) $request->string('q')), 0, 100);
     }
 
     /**
@@ -463,6 +507,11 @@ class BlogController extends Controller
             ->setProperty('@id', $this->blogUrl('/#website'))
             ->name(self::SITE_NAME)
             ->url($this->blogUrl())
+            ->potentialAction(
+                Schema::searchAction()
+                    ->target($this->blogUrl('/search?q={search_term_string}'))
+                    ->setProperty('query-input', 'required name=search_term_string')
+            )
             ->publisher(['@id' => $this->portfolioUrl().'/#person'])
             ->isPartOf($this->portfolioSchema());
     }

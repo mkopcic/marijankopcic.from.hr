@@ -1,8 +1,18 @@
 import { Head, Link } from '@inertiajs/react';
-import { ArrowLeft, BookOpen, Briefcase, Code2, Mail, Menu, User, X } from 'lucide-react';
+import {
+    ArrowLeft,
+    BookOpen,
+    Briefcase,
+    Code2,
+    Mail,
+    Menu,
+    User,
+    X,
+} from 'lucide-react';
 import { useState } from 'react';
 import type { PropsWithChildren } from 'react';
 
+import SearchPalette from '@/components/blog/search-palette';
 import SocialLinks from '@/components/social-links';
 import { toPath } from '@/lib/utils';
 import { index as blogIndex } from '@/routes/blog';
@@ -32,7 +42,10 @@ interface Props {
  * anchor on purpose — it lives on a different host, and an Inertia visit
  * cannot cross origins.
  */
-export default function BlogLayout({ seo, children }: PropsWithChildren<Props>) {
+export default function BlogLayout({
+    seo,
+    children,
+}: PropsWithChildren<Props>) {
     const portfolioUrl = 'https://marijankopcic.from.hr';
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -47,7 +60,11 @@ export default function BlogLayout({ seo, children }: PropsWithChildren<Props>) 
             */}
             <Head title={seo.title}>
                 <link rel="preconnect" href="https://fonts.googleapis.com" />
-                <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+                <link
+                    rel="preconnect"
+                    href="https://fonts.gstatic.com"
+                    crossOrigin="anonymous"
+                />
                 <link
                     href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap"
                     rel="stylesheet"
@@ -61,20 +78,23 @@ export default function BlogLayout({ seo, children }: PropsWithChildren<Props>) 
                             href={toPath(blogIndex.url())}
                             className="shrink-0 text-xl font-bold tracking-tighter text-[#dee5ff] transition-colors hover:text-[#06b77f]"
                         >
-                            Marijan Kopčić<span className="text-[#06b77f]">/blog</span>
+                            Marijan Kopčić
+                            <span className="text-[#06b77f]">/blog</span>
                         </Link>
 
                         <div className="hidden items-center gap-8 lg:flex">
-                            {PORTFOLIO_SECTIONS.map(({ name, anchor, icon: Icon }) => (
-                                <a
-                                    key={anchor}
-                                    href={`${portfolioUrl}/#${anchor}`}
-                                    className="flex items-center gap-1.5 text-[#91aaeb] transition-colors duration-300 hover:text-[#bdc2ff]"
-                                >
-                                    <Icon size={16} />
-                                    {name}
-                                </a>
-                            ))}
+                            {PORTFOLIO_SECTIONS.map(
+                                ({ name, anchor, icon: Icon }) => (
+                                    <a
+                                        key={anchor}
+                                        href={`${portfolioUrl}/#${anchor}`}
+                                        className="flex items-center gap-1.5 text-[#91aaeb] transition-colors duration-300 hover:text-[#bdc2ff]"
+                                    >
+                                        <Icon size={16} />
+                                        {name}
+                                    </a>
+                                ),
+                            )}
                             <Link
                                 href={toPath(blogIndex.url())}
                                 className="flex items-center gap-1.5 border-b border-[#bdc2ff]/30 font-semibold text-[#bdc2ff]"
@@ -84,41 +104,53 @@ export default function BlogLayout({ seo, children }: PropsWithChildren<Props>) 
                             </Link>
                         </div>
 
-                        <div className="hidden items-center gap-3 lg:flex">
-                            <SocialLinks className="mr-2 hidden xl:flex" />
-                            <a
-                                href={portfolioUrl}
-                                className="flex items-center gap-1.5 rounded-md bg-[#06b77f] px-5 py-1.5 text-sm font-medium text-[#001a12] transition-all duration-200 ease-in-out hover:scale-105 hover:bg-[#05a36f]"
-                            >
-                                <ArrowLeft size={16} />
-                                Portfolio
-                            </a>
-                        </div>
+                        <div className="flex items-center gap-4">
+                            <SearchPalette />
 
-                        <button
-                            type="button"
-                            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                            className="text-[#dee5ff] transition-colors hover:text-[#06b77f] lg:hidden"
-                            aria-label="Toggle menu"
-                            aria-expanded={mobileMenuOpen}
-                        >
-                            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-                        </button>
+                            <div className="hidden items-center gap-3 lg:flex">
+                                <SocialLinks className="mr-2 hidden xl:flex" />
+                                <a
+                                    href={portfolioUrl}
+                                    className="flex items-center gap-1.5 rounded-md bg-[#06b77f] px-5 py-1.5 text-sm font-medium text-[#001a12] transition-all duration-200 ease-in-out hover:scale-105 hover:bg-[#05a36f]"
+                                >
+                                    <ArrowLeft size={16} />
+                                    Portfolio
+                                </a>
+                            </div>
+
+                            <button
+                                type="button"
+                                onClick={() =>
+                                    setMobileMenuOpen(!mobileMenuOpen)
+                                }
+                                className="text-[#dee5ff] transition-colors hover:text-[#06b77f] lg:hidden"
+                                aria-label="Toggle menu"
+                                aria-expanded={mobileMenuOpen}
+                            >
+                                {mobileMenuOpen ? (
+                                    <X size={24} />
+                                ) : (
+                                    <Menu size={24} />
+                                )}
+                            </button>
+                        </div>
                     </nav>
 
                     {mobileMenuOpen && (
                         <div className="border-t border-[#2b4680]/20 bg-[#05183c] lg:hidden">
                             <div className="mx-auto max-w-7xl space-y-1 px-8 py-6 font-['Manrope']">
-                                {PORTFOLIO_SECTIONS.map(({ name, anchor, icon: Icon }) => (
-                                    <a
-                                        key={anchor}
-                                        href={`${portfolioUrl}/#${anchor}`}
-                                        className="flex items-center gap-3 border-b border-[#2b4680]/20 py-3 text-[#91aaeb] hover:text-[#bdc2ff]"
-                                    >
-                                        <Icon size={20} />
-                                        {name}
-                                    </a>
-                                ))}
+                                {PORTFOLIO_SECTIONS.map(
+                                    ({ name, anchor, icon: Icon }) => (
+                                        <a
+                                            key={anchor}
+                                            href={`${portfolioUrl}/#${anchor}`}
+                                            className="flex items-center gap-3 border-b border-[#2b4680]/20 py-3 text-[#91aaeb] hover:text-[#bdc2ff]"
+                                        >
+                                            <Icon size={20} />
+                                            {name}
+                                        </a>
+                                    ),
+                                )}
                                 <Link
                                     href={toPath(blogIndex.url())}
                                     className="flex items-center gap-3 border-b border-[#2b4680]/20 py-3 font-semibold text-[#bdc2ff]"
@@ -141,33 +173,49 @@ export default function BlogLayout({ seo, children }: PropsWithChildren<Props>) 
                     )}
                 </header>
 
-                <main className="mx-auto max-w-5xl px-6 md:px-8">{children}</main>
+                <main className="mx-auto max-w-5xl px-6 md:px-8">
+                    {children}
+                </main>
 
                 <footer className="mt-24 border-t border-[#2b4680]/20 bg-[#000000]">
                     <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-6 py-14 text-sm text-[#91aaeb] md:grid-cols-3 md:px-8">
                         <div className="space-y-3">
-                            <a href={portfolioUrl} className="font-['Manrope'] text-lg font-bold tracking-tight text-[#dee5ff] hover:text-[#06b77f]">
+                            <a
+                                href={portfolioUrl}
+                                className="font-['Manrope'] text-lg font-bold tracking-tight text-[#dee5ff] hover:text-[#06b77f]"
+                            >
                                 Marijan Kopčić
                             </a>
                             <p className="leading-relaxed">
-                                Senior Laravel &amp; Full-Stack Engineer. I design, ship, and operate production Laravel systems.
+                                Senior Laravel &amp; Full-Stack Engineer. I
+                                design, ship, and operate production Laravel
+                                systems.
                             </p>
                         </div>
                         <div>
-                            <h2 className="mb-4 font-['Manrope'] text-xs font-bold uppercase tracking-widest text-[#06b77f]">Portfolio</h2>
+                            <h2 className="mb-4 font-['Manrope'] text-xs font-bold tracking-widest text-[#06b77f] uppercase">
+                                Portfolio
+                            </h2>
                             <ul className="space-y-2.5">
-                                {PORTFOLIO_SECTIONS.map(({ name, anchor, icon: Icon }) => (
-                                    <li key={anchor}>
-                                        <a href={`${portfolioUrl}/#${anchor}`} className="flex items-center gap-2 transition-colors hover:text-[#bdc2ff]">
-                                            <Icon size={14} />
-                                            {name}
-                                        </a>
-                                    </li>
-                                ))}
+                                {PORTFOLIO_SECTIONS.map(
+                                    ({ name, anchor, icon: Icon }) => (
+                                        <li key={anchor}>
+                                            <a
+                                                href={`${portfolioUrl}/#${anchor}`}
+                                                className="flex items-center gap-2 transition-colors hover:text-[#bdc2ff]"
+                                            >
+                                                <Icon size={14} />
+                                                {name}
+                                            </a>
+                                        </li>
+                                    ),
+                                )}
                             </ul>
                         </div>
                         <div>
-                            <h2 className="mb-4 font-['Manrope'] text-xs font-bold uppercase tracking-widest text-[#06b77f]">Connect</h2>
+                            <h2 className="mb-4 font-['Manrope'] text-xs font-bold tracking-widest text-[#06b77f] uppercase">
+                                Connect
+                            </h2>
                             <SocialLinks />
                         </div>
                     </div>
