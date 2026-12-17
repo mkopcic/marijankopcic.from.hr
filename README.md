@@ -24,6 +24,7 @@ Laravel 13 + React 19 + Inertia.js SPA aplikacija.
 | Sitemap | spatie/laravel-sitemap |
 | Analytics | Google Analytics 4 (`G-TJEYNEHL3P`) |
 | MCP | laravel/mcp — objava blog postova iz Claudea (`/mcp/blog`) |
+| Isticanje koda | phiki/phiki — na serveru, kod spremanja posta (tema Night Owl) |
 
 ## Struktura projekta
 
@@ -139,6 +140,9 @@ php artisan migrate
 # Wayfinder - regeneriraj route tipove nakon promjene ruta
 php artisan wayfinder:generate
 
+# Ponovno generiraj HTML svih postova (nakon izmjene Post::renderMarkdown)
+php artisan posts:render-html
+
 # Code style
 vendor/bin/pint --dirty
 
@@ -211,3 +215,4 @@ php artisan --version   # mora raditi
 | [docs/fixes/2026-10-26-seo-schema-www.md](docs/fixes/2026-10-26-seo-schema-www.md) | SEO schema, www |
 | [docs/2026-11-16-mcp-blog-endpoint.md](docs/2026-11-16-mcp-blog-endpoint.md) | MCP endpoint za objavu postova |
 | [docs/2026-12-17-blog-search.md](docs/2026-12-17-blog-search.md) | Pretraga bloga (FTS5, Cmd+K paleta) |
+| [docs/2026-12-17-blog-isticanje-sintakse.md](docs/2026-12-17-blog-isticanje-sintakse.md) | Isticanje sintakse (Phiki) i Copy na blokovima koda |
