@@ -116,10 +116,43 @@ Testovi nisu pisani (dogovor: testove ne pišem).
 ## 5. Održavanje
 
 **Novi CV:** stavi PDF u `docs/` i upiši ga u `WelcomeController::DOCUMENTS`
-(`name`, `type`, `language`). Prvi u nizu je onaj na gumbu „Download CV”.
+(`name`, `type`, `variant`, `language`). Prvi u nizu je onaj na gumbu
+„Download CV”. Nova vrijednost `variant` sama dobiva svoj red u kontaktu i
+svoj dio u redu ispod gumba u heroju.
 
 **Nova sekcija u meniju:** sekcija treba `id`; dodaj je u `NAV_SECTIONS`
 i `TRACKED_SECTIONS` u `welcome.tsx`, redom kojim je na stranici.
+
+---
+
+## Dopuna 17.12.2026.: infra CV (commit `75c9bc1`)
+
+Uz full-stack CV stranica sad nudi i CV usmjeren na infrastrukturu
+(„Linux Systems & DevOps Engineer”), na engleskom i hrvatskom. PDF-ovi
+(`CV_Marijan_Kopcic_2026_EN_Infra.pdf`, `CV_Marijan_Kopcic_2026_Infra.pdf`)
+bili su u `docs/` od 14.12., ali ih ruta nije posluživala jer nisu bili u
+`DOCUMENTS`. Verzije koje je korisnik poslao 17.12. bajt su po bajt iste
+(isti md5), pa datoteke nisu mijenjane.
+
+**Zašto full-stack ostaje zadani:** sadržaj stranice (projekti, Core
+Competencies, blog) usmjeren je na Laravel, pa je infra CV druga opcija
+za oglase tipa DevOps / Linux / platform engineering.
+
+**Kako radi:**
+- `DOCUMENTS` ima ključ `variant` (`Full-stack`, `Infrastructure & DevOps`);
+  `cvDownloads()` šalje `{variant, language, url}` redom kao u konstanti.
+- `groupCvsByVariant()` u `hero-section.tsx` grupira datoteke po verziji;
+  koriste ga hero i kontakt.
+- Hero: „Download CV” → full-stack EN; ispod „CV also in Hrvatski ·
+  Infrastructure & DevOps CV: English, Hrvatski”.
+- Kontakt: „Full-stack CV: English (PDF) · Hrvatski (PDF)” i
+  „Infrastructure & DevOps CV: English (PDF) · Hrvatski (PDF)”.
+
+**Provjera:** SSR HTML sadrži sva četiri `/docs/…pdf` linka; oba infra PDF-a
+vraćaju 200 `application/pdf`; u pregledniku su hero i kontakt ispravni,
+bez grešaka u konzoli.
+
+**Rollback:** `git revert 75c9bc1` pa `npm run build:ssr`.
 
 ---
 
