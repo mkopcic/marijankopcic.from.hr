@@ -1,10 +1,11 @@
 import { useForm } from '@inertiajs/react';
-import { Send } from 'lucide-react';
+import { FileDown, Send } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import SocialLinks from '@/components/social-links';
 import { store } from '@/actions/App/Http/Controllers/ContactController';
+import type { CvDownload } from '@/components/welcome/hero-section';
 
 interface HoneypotData {
     enabled: boolean;
@@ -15,9 +16,10 @@ interface HoneypotData {
 
 interface Props {
     honeypot: HoneypotData;
+    cvDownloads: CvDownload[];
 }
 
-export default function ContactSection({ honeypot }: Props) {
+export default function ContactSection({ honeypot, cvDownloads }: Props) {
     const { data, setData, post, processing, errors, reset } = useForm<{
         name: string;
         email: string;
@@ -150,6 +152,25 @@ export default function ContactSection({ honeypot }: Props) {
                             info@marijankopcic.from.hr
                         </a>
                     </p>
+                    {cvDownloads.length > 0 && (
+                        <p className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-sm text-[#91aaeb]">
+                            <span className="flex items-center gap-1.5">
+                                <FileDown size={16} />
+                                Download my CV:
+                            </span>
+                            {cvDownloads.map((cv) => (
+                                <a
+                                    key={cv.url}
+                                    href={cv.url}
+                                    target="_blank"
+                                    rel="noopener"
+                                    className="text-[#bdc2ff] font-semibold transition-colors hover:text-[#06b77f]"
+                                >
+                                    {cv.language} (PDF)
+                                </a>
+                            ))}
+                        </p>
+                    )}
                     <SocialLinks withLabels className="flex-wrap justify-center gap-3 mt-6" />
                 </div>
             </div>

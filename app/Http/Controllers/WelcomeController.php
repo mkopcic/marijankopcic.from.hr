@@ -20,11 +20,13 @@ class WelcomeController extends Controller
     /**
      * Files under the project's docs/ directory offered for download.
      *
-     * @var array<string, array{name: string, type: string}>
+     * The English CV comes first: it is the one the page offers by default.
+     *
+     * @var array<string, array{name: string, type: string, language: string}>
      */
     private const DOCUMENTS = [
-        'CV_Marijan_Kopcic_2026.pdf' => ['name' => 'CV — Marijan Kopčić (HR)', 'type' => 'PDF'],
-        'CV_Marijan_Kopcic_2026_EN.pdf' => ['name' => 'CV — Marijan Kopčić (EN)', 'type' => 'PDF'],
+        'CV_Marijan_Kopcic_2026_EN.pdf' => ['name' => 'CV — Marijan Kopčić (EN)', 'type' => 'PDF', 'language' => 'English'],
+        'CV_Marijan_Kopcic_2026.pdf' => ['name' => 'CV — Marijan Kopčić (HR)', 'type' => 'PDF', 'language' => 'Hrvatski'],
     ];
 
     public function __construct(private readonly Honeypot $honeypot) {}
@@ -94,6 +96,7 @@ class WelcomeController extends Controller
             'canRegister' => Features::enabled(Features::registration()),
             'honeypot' => $this->honeypot->toArray(),
             'latestPosts' => $this->latestPosts(),
+            'cvDownloads' => $this->cvDownloads(),
             'seo' => [
                 'title' => $seoTitle,
                 'description' => $seoDescription,
@@ -123,6 +126,22 @@ class WelcomeController extends Controller
                 'url' => 'https://'.config('blog.domain').'/'.$post->slug,
                 'publishedAt' => $post->created_at?->toIso8601String(),
             ])
+            ->all();
+    }
+
+    /**
+     * The CV files offered on the page, English first.
+     *
+     * @return array<int, array{language: string, url: string}>
+     */
+    protected function cvDownloads(): array
+    {
+        return collect(self::DOCUMENTS)
+            ->map(fn (array $document, string $file): array => [
+                'language' => $document['language'],
+                'url' => route('docs.document', $file, absolute: false),
+            ])
+            ->values()
             ->all();
     }
 

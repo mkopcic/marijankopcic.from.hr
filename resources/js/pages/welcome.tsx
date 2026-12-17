@@ -1,5 +1,5 @@
 import { Head, Link, usePage } from '@inertiajs/react';
-import { Briefcase, Code2, User, Mail, LayoutDashboard, Menu, X, CheckCircle, XCircle, BookOpen, PenSquare } from 'lucide-react';
+import { ArrowRight, Briefcase, Code2, Layers, User, Mail, LayoutDashboard, Menu, X, CheckCircle, XCircle, BookOpen, PenSquare } from 'lucide-react';
 import { useState, useEffect } from 'react';
 
 import AboutSection from '@/components/welcome/about-section';
@@ -8,10 +8,13 @@ import ExperienceSection from '@/components/welcome/experience-section';
 import SocialLinks from '@/components/social-links';
 import FeaturedProjects from '@/components/welcome/featured-projects';
 import HeroSection from '@/components/welcome/hero-section';
+import type { CvDownload } from '@/components/welcome/hero-section';
 import LatestPostsSection from '@/components/welcome/latest-posts-section';
 import type { LatestPost } from '@/components/welcome/latest-posts-section';
 import OpenSourceSection from '@/components/welcome/open-source-section';
 import TechStackBento from '@/components/welcome/tech-stack-bento';
+import { useActiveSection } from '@/hooks/use-active-section';
+import { cn } from '@/lib/utils';
 import { dashboard } from '@/routes';
 import { index as postsIndex } from '@/routes/posts';
 
@@ -21,6 +24,24 @@ interface HoneypotData {
     validFromFieldName: string;
     encryptedValidFrom: string;
 }
+
+/**
+ * Page sections linked from the navigation, in page order.
+ */
+const NAV_SECTIONS = [
+    { name: 'Skills', anchor: 'skills', icon: Layers },
+    { name: 'Work', anchor: 'work', icon: Briefcase },
+    { name: 'Experience', anchor: 'experience', icon: Code2 },
+    { name: 'About', anchor: 'about', icon: User },
+    { name: 'Contact', anchor: 'contact', icon: Mail },
+];
+
+/**
+ * Every section on the page, in order. Sections without a navigation link
+ * are tracked too, so scrolling through them clears the highlight instead
+ * of leaving the previous link lit.
+ */
+const TRACKED_SECTIONS = ['skills', 'work', 'experience', 'open-source', 'blog', 'about', 'contact'];
 
 interface SeoData {
     title: string;
@@ -32,11 +53,13 @@ export default function Welcome({
     canRegister = true,
     honeypot,
     latestPosts,
+    cvDownloads,
     seo,
 }: {
     canRegister?: boolean;
     honeypot: HoneypotData;
     latestPosts: LatestPost[];
+    cvDownloads: CvDownload[];
     seo: SeoData;
 }) {
     const { auth, currentTeam } = usePage().props;
@@ -45,6 +68,7 @@ export default function Welcome({
     const postsUrl = currentTeam ? postsIndex(currentTeam.slug) : '/';
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [showFlash, setShowFlash] = useState(false);
+    const activeSection = useActiveSection(TRACKED_SECTIONS);
 
     useEffect(() => {
         if (flash?.success || flash?.error) {
@@ -102,22 +126,22 @@ export default function Welcome({
                             {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
                         </button>
                         <div className="hidden md:flex items-center gap-8">
-                            <a className="text-[#bdc2ff] font-semibold border-b border-[#bdc2ff]/30 transition-colors duration-300 flex items-center gap-1.5" href="#work">
-                                <Briefcase size={16} />
-                                Work
-                            </a>
-                            <a className="text-[#91aaeb] hover:text-[#bdc2ff] transition-colors duration-300 flex items-center gap-1.5" href="#experience">
-                                <Code2 size={16} />
-                                Experience
-                            </a>
-                            <a className="text-[#91aaeb] hover:text-[#bdc2ff] transition-colors duration-300 flex items-center gap-1.5" href="#about">
-                                <User size={16} />
-                                About
-                            </a>
-                            <a className="text-[#91aaeb] hover:text-[#bdc2ff] transition-colors duration-300 flex items-center gap-1.5" href="#contact">
-                                <Mail size={16} />
-                                Contact
-                            </a>
+                            {NAV_SECTIONS.map(({ name, anchor, icon: Icon }) => (
+                                <a
+                                    key={anchor}
+                                    href={`#${anchor}`}
+                                    aria-current={activeSection === anchor ? 'location' : undefined}
+                                    className={cn(
+                                        'flex items-center gap-1.5 border-b transition-colors duration-300',
+                                        activeSection === anchor
+                                            ? 'border-[#bdc2ff]/30 font-semibold text-[#bdc2ff]'
+                                            : 'border-transparent text-[#91aaeb] hover:text-[#bdc2ff]',
+                                    )}
+                                >
+                                    <Icon size={16} />
+                                    {name}
+                                </a>
+                            ))}
                             <a className="text-[#91aaeb] hover:text-[#bdc2ff] transition-colors duration-300 flex items-center gap-1.5" href="https://blog.marijankopcic.from.hr">
                                 <BookOpen size={16} />
                                 Blog
@@ -125,6 +149,15 @@ export default function Welcome({
                         </div>
                         <div className="hidden md:flex items-center gap-3">
                             <SocialLinks className="hidden xl:flex mr-2" />
+                            {!auth.user && (
+                                <a
+                                    href="#contact"
+                                    className="bg-[#06b77f] text-[#001a12] px-5 py-1.5 rounded-md font-medium text-sm hover:bg-[#05a36f] transition-colors flex items-center gap-1.5"
+                                >
+                                    Get in Touch
+                                    <ArrowRight size={16} />
+                                </a>
+                            )}
                             {auth.user && (
                                 <>
                                     <Link
@@ -150,38 +183,23 @@ export default function Welcome({
                     {mobileMenuOpen && (
                         <div className="md:hidden bg-[#05183c] border-t border-[#2b4680]/20">
                             <div className="max-w-7xl mx-auto px-8 py-6 space-y-4">
-                                <a
-                                    href="#work"
-                                    onClick={() => setMobileMenuOpen(false)}
-                                    className="flex items-center gap-3 text-[#bdc2ff] font-semibold py-3 border-b border-[#2b4680]/20"
-                                >
-                                    <Briefcase size={20} />
-                                    Work
-                                </a>
-                                <a
-                                    href="#experience"
-                                    onClick={() => setMobileMenuOpen(false)}
-                                    className="flex items-center gap-3 text-[#91aaeb] hover:text-[#bdc2ff] py-3 border-b border-[#2b4680]/20"
-                                >
-                                    <Code2 size={20} />
-                                    Experience
-                                </a>
-                                <a
-                                    href="#about"
-                                    onClick={() => setMobileMenuOpen(false)}
-                                    className="flex items-center gap-3 text-[#91aaeb] hover:text-[#bdc2ff] py-3 border-b border-[#2b4680]/20"
-                                >
-                                    <User size={20} />
-                                    About
-                                </a>
-                                <a
-                                    href="#contact"
-                                    onClick={() => setMobileMenuOpen(false)}
-                                    className="flex items-center gap-3 text-[#91aaeb] hover:text-[#bdc2ff] py-3 border-b border-[#2b4680]/20"
-                                >
-                                    <Mail size={20} />
-                                    Contact
-                                </a>
+                                {NAV_SECTIONS.map(({ name, anchor, icon: Icon }) => (
+                                    <a
+                                        key={anchor}
+                                        href={`#${anchor}`}
+                                        onClick={() => setMobileMenuOpen(false)}
+                                        aria-current={activeSection === anchor ? 'location' : undefined}
+                                        className={cn(
+                                            'flex items-center gap-3 py-3 border-b border-[#2b4680]/20',
+                                            activeSection === anchor
+                                                ? 'font-semibold text-[#bdc2ff]'
+                                                : 'text-[#91aaeb] hover:text-[#bdc2ff]',
+                                        )}
+                                    >
+                                        <Icon size={20} />
+                                        {name}
+                                    </a>
+                                ))}
                                 <a
                                     href="https://blog.marijankopcic.from.hr"
                                     className="flex items-center gap-3 text-[#91aaeb] hover:text-[#bdc2ff] py-3 border-b border-[#2b4680]/20"
@@ -190,6 +208,16 @@ export default function Welcome({
                                     Blog
                                 </a>
 
+                                {!auth.user && (
+                                    <a
+                                        href="#contact"
+                                        onClick={() => setMobileMenuOpen(false)}
+                                        className="flex items-center justify-center gap-2 w-full bg-[#06b77f] text-[#001a12] px-4 py-2.5 rounded-lg font-semibold text-sm"
+                                    >
+                                        Get in Touch
+                                        <ArrowRight size={18} />
+                                    </a>
+                                )}
                                 {auth.user && (
                                     <div className="pt-4 space-y-2">
                                         <>
@@ -216,14 +244,14 @@ export default function Welcome({
                 </header>
 
                 <main>
-                    <HeroSection />
+                    <HeroSection cvDownloads={cvDownloads} />
                     <TechStackBento />
                     <FeaturedProjects />
                     <ExperienceSection />
                     <OpenSourceSection />
                     <LatestPostsSection posts={latestPosts} />
                     <AboutSection />
-                    <ContactSection honeypot={honeypot} />
+                    <ContactSection honeypot={honeypot} cvDownloads={cvDownloads} />
                 </main>
 
                 <footer className="border-t border-[#2b4680]/20 bg-[#000000]">

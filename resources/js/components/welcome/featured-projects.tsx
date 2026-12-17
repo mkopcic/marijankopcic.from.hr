@@ -47,7 +47,7 @@ export default function FeaturedProjects() {
                                 href="https://willdienstrad.app/" 
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2 bg-[#06b77f] hover:bg-[#05a370] text-white px-5 py-2.5 rounded-lg font-semibold transition-all hover:gap-4"
+                                className="inline-flex items-center gap-2 rounded-lg border border-[#2b4680]/50 px-5 py-2.5 font-semibold text-[#dee5ff] transition-all hover:gap-3 hover:border-[#06b77f]/60 hover:text-[#06b77f]"
                             >
                                 Visit Live Site <ArrowUpRight size={18} />
                             </a>
@@ -81,7 +81,7 @@ export default function FeaturedProjects() {
                                 href="https://fitapp.cloud/" 
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2 bg-[#06b77f] hover:bg-[#05a370] text-white px-5 py-2.5 rounded-lg font-semibold transition-all hover:gap-4"
+                                className="inline-flex items-center gap-2 rounded-lg border border-[#2b4680]/50 px-5 py-2.5 font-semibold text-[#dee5ff] transition-all hover:gap-3 hover:border-[#06b77f]/60 hover:text-[#06b77f]"
                             >
                                 Visit Live Site <ArrowUpRight size={18} />
                             </a>
@@ -131,7 +131,7 @@ export default function FeaturedProjects() {
                                 href="https://housespilot.com/"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2 bg-[#06b77f] hover:bg-[#05a370] text-white px-5 py-2.5 rounded-lg font-semibold transition-all hover:gap-4"
+                                className="inline-flex items-center gap-2 rounded-lg border border-[#2b4680]/50 px-5 py-2.5 font-semibold text-[#dee5ff] transition-all hover:gap-3 hover:border-[#06b77f]/60 hover:text-[#06b77f]"
                             >
                                 Visit Live Site <ArrowUpRight size={18} />
                             </a>
@@ -165,7 +165,7 @@ export default function FeaturedProjects() {
                                 href="https://app.md-solutions.hr/"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2 bg-[#06b77f] hover:bg-[#05a370] text-white px-5 py-2.5 rounded-lg font-semibold transition-all hover:gap-4"
+                                className="inline-flex items-center gap-2 rounded-lg border border-[#2b4680]/50 px-5 py-2.5 font-semibold text-[#dee5ff] transition-all hover:gap-3 hover:border-[#06b77f]/60 hover:text-[#06b77f]"
                             >
                                 Visit Live Site <ArrowUpRight size={18} />
                             </a>
@@ -215,7 +215,7 @@ export default function FeaturedProjects() {
                                 href="https://gume.md-solutions.hr/"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2 bg-[#06b77f] hover:bg-[#05a370] text-white px-5 py-2.5 rounded-lg font-semibold transition-all hover:gap-4"
+                                className="inline-flex items-center gap-2 rounded-lg border border-[#2b4680]/50 px-5 py-2.5 font-semibold text-[#dee5ff] transition-all hover:gap-3 hover:border-[#06b77f]/60 hover:text-[#06b77f]"
                             >
                                 Visit Live Site <ArrowUpRight size={18} />
                             </a>

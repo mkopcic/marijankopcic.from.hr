@@ -1,6 +1,11 @@
-import { ArrowRight, FolderOpen, Code2, Database, Cpu, Server, Rocket, Activity } from 'lucide-react';
+import { ArrowRight, FolderOpen, Code2, Database, Cpu, Server, Rocket, Activity, FileDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+
+export interface CvDownload {
+    language: string;
+    url: string;
+}
 
 const OWNERSHIP_CHAIN = [
     { name: 'Application', detail: 'Laravel architecture & APIs', icon: Code2 },
@@ -11,7 +16,9 @@ const OWNERSHIP_CHAIN = [
     { name: 'Monitoring', detail: 'Alerts, backups, recovery', icon: Activity },
 ];
 
-export default function HeroSection() {
+export default function HeroSection({ cvDownloads }: { cvDownloads: CvDownload[] }) {
+    const [primaryCv, ...otherCvs] = cvDownloads;
+
     return (
         <section className="relative min-h-screen flex items-center pt-20 overflow-hidden">
             <div className="absolute inset-0 bg-gradient-to-tr from-[#2f3aa3]/10 via-transparent to-[#00452d]/5 pointer-events-none"></div>
@@ -36,22 +43,59 @@ export default function HeroSection() {
                         architecture and data to deployment, security, and infrastructure. 15+ years in IT and 10+ in
                         software development, on new products and legacy systems alike.
                     </p>
-                    <div className="flex flex-wrap gap-3 pt-4">
-                        <a href="#contact">
-                            <Button className="bg-[#06b77f] text-[#001a12] px-6 py-2.5 rounded-lg font-semibold text-base shadow-lg shadow-[#06b77f]/20 hover:bg-[#05a36f] hover:scale-105 transition-all h-auto">
-                                <ArrowRight className="mr-2" size={18} />
-                                Get in Touch
-                            </Button>
-                        </a>
-                        <a href="#work">
+                    <div className="space-y-4 pt-4">
+                        <div className="flex flex-wrap gap-3">
                             <Button
-                                variant="outline"
-                                className="border border-[#5b74b1]/30 text-[#dee5ff] px-6 py-2.5 rounded-lg font-semibold text-base hover:bg-[#05183c] hover:text-[#dee5ff] hover:border-[#06b77f]/40 transition-all h-auto"
+                                asChild
+                                className="bg-[#06b77f] text-[#001a12] px-6 py-2.5 rounded-lg font-semibold text-base shadow-lg shadow-[#06b77f]/20 hover:bg-[#05a36f] hover:scale-105 transition-all h-auto"
                             >
-                                <FolderOpen className="mr-2" size={18} />
-                                View Projects
+                                <a href="#contact">
+                                    <ArrowRight className="mr-2" size={18} />
+                                    Get in Touch
+                                </a>
                             </Button>
-                        </a>
+                            {primaryCv && (
+                                <Button
+                                    asChild
+                                    variant="outline"
+                                    className="border border-[#5b74b1]/30 bg-transparent text-[#dee5ff] px-6 py-2.5 rounded-lg font-semibold text-base hover:bg-[#05183c] hover:text-[#dee5ff] hover:border-[#06b77f]/40 transition-all h-auto"
+                                >
+                                    <a href={primaryCv.url} target="_blank" rel="noopener">
+                                        <FileDown className="mr-2" size={18} />
+                                        Download CV
+                                    </a>
+                                </Button>
+                            )}
+                            <Button
+                                asChild
+                                variant="outline"
+                                className="border border-[#5b74b1]/30 bg-transparent text-[#dee5ff] px-6 py-2.5 rounded-lg font-semibold text-base hover:bg-[#05183c] hover:text-[#dee5ff] hover:border-[#06b77f]/40 transition-all h-auto"
+                            >
+                                <a href="#work">
+                                    <FolderOpen className="mr-2" size={18} />
+                                    View Projects
+                                </a>
+                            </Button>
+                        </div>
+                        {otherCvs.length > 0 && (
+                            <p className="text-sm text-[#91aaeb]">
+                                CV also in{' '}
+                                {otherCvs.map((cv, index) => (
+                                    <span key={cv.url}>
+                                        {index > 0 && ', '}
+                                        <a
+                                            href={cv.url}
+                                            target="_blank"
+                                            rel="noopener"
+                                            className="text-[#bdc2ff] underline decoration-[#bdc2ff]/30 underline-offset-4 transition-colors hover:text-[#06b77f] hover:decoration-[#06b77f]/50"
+                                        >
+                                            {cv.language}
+                                        </a>
+                                    </span>
+                                ))}
+                                .
+                            </p>
+                        )}
                     </div>
                 </div>
                 <div className="lg:col-span-4 hidden lg:flex flex-col justify-end pb-12">
