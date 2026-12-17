@@ -130,7 +130,7 @@ function FeaturedProject({ project, index }: { project: Project; index: number }
                 <img
                     src={project.image}
                     alt={project.imageAlt}
-                    className="w-full aspect-video object-cover object-top group-hover:scale-105 transition-transform duration-700"
+                    className="w-full aspect-video object-cover object-top motion-safe:group-hover:scale-105 transition-transform duration-700"
                     loading="lazy"
                 />
             </div>
@@ -170,7 +170,7 @@ function CompactProject({ project, index }: { project: Project; index: number })
                 <img
                     src={project.image}
                     alt={project.imageAlt}
-                    className="w-full aspect-video object-cover object-top group-hover:scale-105 transition-transform duration-700"
+                    className="w-full aspect-video object-cover object-top motion-safe:group-hover:scale-105 transition-transform duration-700"
                     loading="lazy"
                 />
             </div>

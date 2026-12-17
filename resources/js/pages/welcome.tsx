@@ -1,6 +1,6 @@
 import { Head, Link, usePage } from '@inertiajs/react';
 import { ArrowRight, Briefcase, Code2, Layers, User, Mail, LayoutDashboard, Menu, X, CheckCircle, XCircle, BookOpen, PenSquare } from 'lucide-react';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
 import AboutSection from '@/components/welcome/about-section';
 import ContactSection from '@/components/welcome/contact-section';
@@ -69,6 +69,24 @@ export default function Welcome({
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [showFlash, setShowFlash] = useState(false);
     const activeSection = useActiveSection(TRACKED_SECTIONS);
+    const mobileMenuButton = useRef<HTMLButtonElement>(null);
+
+    useEffect(() => {
+        if (!mobileMenuOpen) {
+            return;
+        }
+
+        function closeOnEscape(event: KeyboardEvent): void {
+            if (event.key === 'Escape') {
+                setMobileMenuOpen(false);
+                mobileMenuButton.current?.focus();
+            }
+        }
+
+        window.addEventListener('keydown', closeOnEscape);
+
+        return () => window.removeEventListener('keydown', closeOnEscape);
+    }, [mobileMenuOpen]);
 
     useEffect(() => {
         if (flash?.success || flash?.error) {
@@ -81,14 +99,14 @@ export default function Welcome({
     return (
         <>
             {showFlash && flash?.success && (
-                <div className="fixed top-4 left-1/2 z-[9999] -translate-x-1/2 flex items-center gap-3 rounded-xl border border-[#06b77f]/40 bg-[#05183c] px-6 py-4 text-[#06b77f] shadow-2xl shadow-black/40 animate-in fade-in slide-in-from-top-2 duration-300">
+                <div className="fixed top-4 left-1/2 z-[9999] -translate-x-1/2 flex items-center gap-3 rounded-xl border border-[#06b77f]/40 bg-[#05183c] px-6 py-4 text-[#06b77f] shadow-2xl shadow-black/40 motion-safe:animate-in fade-in slide-in-from-top-2 duration-300">
                     <CheckCircle size={20} />
                     <span className="font-medium">{flash.success}</span>
                     <button onClick={() => setShowFlash(false)} className="ml-2 text-[#06b77f]/60 hover:text-[#06b77f]"><X size={16} /></button>
                 </div>
             )}
             {showFlash && flash?.error && (
-                <div className="fixed top-4 left-1/2 z-[9999] -translate-x-1/2 flex items-center gap-3 rounded-xl border border-red-500/40 bg-[#05183c] px-6 py-4 text-red-400 shadow-2xl shadow-black/40 animate-in fade-in slide-in-from-top-2 duration-300">
+                <div className="fixed top-4 left-1/2 z-[9999] -translate-x-1/2 flex items-center gap-3 rounded-xl border border-red-500/40 bg-[#05183c] px-6 py-4 text-red-400 shadow-2xl shadow-black/40 motion-safe:animate-in fade-in slide-in-from-top-2 duration-300">
                     <XCircle size={20} />
                     <span className="font-medium">{flash.error}</span>
                     <button onClick={() => setShowFlash(false)} className="ml-2 text-red-400/60 hover:text-red-400"><X size={16} /></button>
@@ -111,7 +129,13 @@ export default function Welcome({
             </Head>
             <div className="bg-[#060e20] min-h-screen">
                 {/* Fixed Navigation with Glassmorphism */}
-                <header className="fixed top-0 w-full z-50 bg-[#060e20]/70 backdrop-blur-xl shadow-[0_40px_40px_rgba(222,229,255,0.04)]">
+                <a
+                    href="#main-content"
+                    className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[10000] focus:rounded-lg focus:bg-[#06b77f] focus:px-4 focus:py-2 focus:font-semibold focus:text-[#001a12]"
+                >
+                    Skip to content
+                </a>
+                <header className="site-header fixed top-0 w-full z-50 bg-[#060e20]/70 backdrop-blur-xl shadow-[0_40px_40px_rgba(222,229,255,0.04)]">
                     <nav className="flex justify-between items-center max-w-7xl mx-auto px-8 py-4 font-['Manrope'] tracking-tight text-sm font-medium">
                         <a href="/" className="text-xl font-bold tracking-tighter text-[#dee5ff] hover:text-[#06b77f] transition-colors">
                             Marijan Kopčić
@@ -119,9 +143,13 @@ export default function Welcome({
 
                         {/* Mobile Menu Button */}
                         <button
+                            ref={mobileMenuButton}
+                            type="button"
                             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                             className="md:hidden text-[#dee5ff] hover:text-[#06b77f] transition-colors"
-                            aria-label="Toggle menu"
+                            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+                            aria-expanded={mobileMenuOpen}
+                            aria-controls="mobile-menu"
                         >
                             {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
                         </button>
@@ -169,7 +197,7 @@ export default function Welcome({
                                     </Link>
                                     <Link
                                         href={dashboardUrl}
-                                        className="bg-[#06b77f] text-[#001a12] px-5 py-1.5 rounded-md font-medium text-sm hover:bg-[#05a36f] hover:scale-105 duration-200 ease-in-out transition-all flex items-center gap-1.5"
+                                        className="bg-[#06b77f] text-[#001a12] px-5 py-1.5 rounded-md font-medium text-sm hover:bg-[#05a36f] motion-safe:hover:scale-105 duration-200 ease-in-out transition-all flex items-center gap-1.5"
                                     >
                                         <LayoutDashboard size={16} />
                                         Dashboard
@@ -181,7 +209,7 @@ export default function Welcome({
 
                     {/* Mobile Menu */}
                     {mobileMenuOpen && (
-                        <div className="md:hidden bg-[#05183c] border-t border-[#2b4680]/20">
+                        <div id="mobile-menu" className="md:hidden bg-[#05183c] border-t border-[#2b4680]/20">
                             <div className="max-w-7xl mx-auto px-8 py-6 space-y-4">
                                 {NAV_SECTIONS.map(({ name, anchor, icon: Icon }) => (
                                     <a
@@ -243,7 +271,7 @@ export default function Welcome({
                     )}
                 </header>
 
-                <main>
+                <main id="main-content" tabIndex={-1} className="focus:outline-none">
                     <HeroSection cvDownloads={cvDownloads} />
                     <AboutSection />
                     <TechStackBento />

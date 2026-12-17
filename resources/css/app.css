@@ -360,3 +360,11 @@
 .blog-prose .heading-permalink:hover {
     color: var(--architect-secondary);
 }
+
+/* Welcome page: visible keyboard focus on the header links and buttons
+   (navigation, Get in Touch, menu toggle, social icons). */
+.site-header :is(a, button):focus-visible {
+    outline: 2px solid #06b77f;
+    outline-offset: 4px;
+    border-radius: 4px;
+}

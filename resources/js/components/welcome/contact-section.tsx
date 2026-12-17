@@ -131,14 +131,14 @@ export default function ContactSection({ honeypot, cvDownloads }: Props) {
                             <Button
                                 type="submit"
                                 disabled={processing}
-                                className="w-full sm:w-auto bg-[#06b77f] text-[#001a12] hover:bg-[#05a36f] hover:scale-105 px-6 py-3 rounded-lg font-semibold text-base shadow-lg shadow-[#06b77f]/20 transition-all h-auto disabled:opacity-60 disabled:cursor-not-allowed disabled:scale-100"
+                                className="w-full sm:w-auto bg-[#06b77f] text-[#001a12] hover:bg-[#05a36f] motion-safe:hover:scale-105 px-6 py-3 rounded-lg font-semibold text-base shadow-lg shadow-[#06b77f]/20 transition-all h-auto disabled:opacity-60 disabled:cursor-not-allowed disabled:scale-100"
                             >
                                 <Send className="mr-2" size={18} />
                                 {processing ? 'Sending…' : 'Send Message'}
                             </Button>
                             <div className="flex items-center gap-3 text-sm text-[#91aaeb]">
                                 <div className="flex items-center gap-2">
-                                    <span className="w-2 h-2 rounded-full bg-[#06b77f] animate-pulse"></span>
+                                    <span className="w-2 h-2 rounded-full bg-[#06b77f] motion-safe:animate-pulse"></span>
                                     <span>Usually responds within 24 hours</span>
                                 </div>
                             </div>

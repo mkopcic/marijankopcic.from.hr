@@ -47,7 +47,7 @@ export default function HeroSection({ cvDownloads }: { cvDownloads: CvDownload[]
             <div className="max-w-7xl mx-auto px-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 relative z-10">
                 <div className="lg:col-span-8 space-y-8">
                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#05183c] border border-[#2b4680]/20 text-[#06b77f] text-xs font-bold tracking-widest uppercase">
-                        <span className="w-2 h-2 rounded-full bg-[#06b77f] animate-pulse"></span>
+                        <span className="w-2 h-2 rounded-full bg-[#06b77f] motion-safe:animate-pulse"></span>
                         Open to Senior Roles &amp; Projects
                     </div>
                     <h1 className="font-['Manrope'] font-extrabold tracking-tighter text-[#dee5ff]">
@@ -69,7 +69,7 @@ export default function HeroSection({ cvDownloads }: { cvDownloads: CvDownload[]
                         <div className="flex flex-wrap gap-3">
                             <Button
                                 asChild
-                                className="bg-[#06b77f] text-[#001a12] px-6 py-2.5 rounded-lg font-semibold text-base shadow-lg shadow-[#06b77f]/20 hover:bg-[#05a36f] hover:scale-105 transition-all h-auto"
+                                className="bg-[#06b77f] text-[#001a12] px-6 py-2.5 rounded-lg font-semibold text-base shadow-lg shadow-[#06b77f]/20 hover:bg-[#05a36f] motion-safe:hover:scale-105 transition-all h-auto"
                             >
                                 <a href="#contact">
                                     <ArrowRight className="mr-2" size={18} />
