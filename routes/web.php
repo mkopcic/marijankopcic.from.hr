@@ -19,13 +19,13 @@ require __DIR__.'/blog.php';
 
 Route::get('/', [WelcomeController::class, 'index'])->name('home');
 
-Route::redirect('/register', '/login');
+Route::permanentRedirect('/register', '/login');
 
 Route::get('/docs/{document}', [WelcomeController::class, 'document'])->name('docs.document');
 
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 Route::get('/robots.txt', [RobotsController::class, 'index'])->name('robots');
-Route::redirect('/sitemap', '/sitemap.xml');
+Route::permanentRedirect('/sitemap', '/sitemap.xml');
 
 // Test ruta — samo local/dev
 Route::get('/email-docs', function () {
@@ -38,7 +38,7 @@ Route::get('/email-docs', function () {
 // After a submit the browser URL stays on /contact (no redirect), so a
 // refresh or back-navigation issues a GET — send it to the contact section.
 // Route::redirect() would register every verb and shadow the POST below.
-Route::get('/contact', fn () => redirect(route('home').'#contact'));
+Route::get('/contact', fn () => redirect(route('home').'#contact', 301));
 
 Route::post('/contact', [ContactController::class, 'store'])
     ->middleware(ProtectAgainstSpam::class)

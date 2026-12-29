@@ -105,6 +105,12 @@ Uočeno, nije mijenjano:
 - `/register`, `/sitemap`, `/contact` (GET) preusmjeravaju s `302`, ne `301`.
   Ne utječe na indeksiranje.
 
+> **18.12.2026.:** zadnje dvije stavke su riješene. Auth stranice imaju
+> `noindex, nofollow` i više nisu u `Disallow` (crawler mora moći dohvatiti
+> stranicu da bi vidio `noindex`); `/register`, `/sitemap` i `/contact` (GET)
+> vraćaju `301`. Detalji u
+> [2026-12-18-seo-pregled-portfolija-i-bloga.md](2026-12-18-seo-pregled-portfolija-i-bloga.md), točka 0.1.
+
 ## 6. Sljedeći korak
 
 U Search Consoleu (blog property) u izvješću *Druga stranica s odgovarajućom

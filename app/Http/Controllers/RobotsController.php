@@ -10,15 +10,14 @@ use Illuminate\Http\Response;
 class RobotsController extends Controller
 {
     /**
-     * Paths kept out of every index, on both hosts.
+     * Paths crawlers are asked to skip, on both hosts.
+     *
+     * The auth pages are not listed: they carry their own noindex (see
+     * FortifyServiceProvider), which a crawler only sees if it may fetch them.
      *
      * @var array<int, string>
      */
     private const DISALLOWED = [
-        '/login',
-        '/register',
-        '/forgot-password',
-        '/reset-password',
         '/dashboard',
     ];
 
